@@ -274,14 +274,19 @@ export async function onRequestGet(context) {
     }
   }
 
-  const emotionParam = url.searchParams.get("emotion");
   const typeParam = url.searchParams.get("type");
 
   const rawSort = url.searchParams.get("sort");
   const allowedSorts = ["latest", "popular", "random"];
   const sortParam = allowedSorts.includes(rawSort) ? rawSort : "latest";
 
+  const allowedEmotions = ["happy", "sad", "lonely", "calm", "angry", "anxious", "tired", "love", "hopeful"];
+  const rawEmotion = url.searchParams.get("emotion");
+  const safeEmotionParam = (rawEmotion && allowedEmotions.includes(rawEmotion.toLowerCase())) ? rawEmotion.toLowerCase() : null;
+
   const postIdParam = url.searchParams.get("post_id");
+  const userIdParam = url.searchParams.get("user_id") || request.headers.get("x-user-id");
+  const searchQuery = (url.searchParams.get("q") || "").trim().slice(0, 80);
   const adminParam = url.searchParams.get("admin") === "1" || url.searchParams.get("admin") === "true";
   const limit = Math.min(Math.max(parseInt(url.searchParams.get("limit") || "30", 10), 1), 100);
   const offset = Math.max(parseInt(url.searchParams.get("offset") || "0", 10), 0);
@@ -314,9 +319,9 @@ export async function onRequestGet(context) {
     let queryBindings = [];
 
     if (adminAuthorized) {
-      // 管理员模式：可查看所有状态，支持单独过滤被举报的内容
+      // 管理员模式：可查看所有状态，支持单独过滤被举报的内容及关键词搜索
       const statusFilter = url.searchParams.get("status");
-      if (statusFilter) {
+      if (statusFilter && ["published", "hidden", "pending"].includes(statusFilter)) {
         whereClauses.push("status = ?");
         queryBindings.push(statusFilter);
       } else {
@@ -324,6 +329,18 @@ export async function onRequestGet(context) {
       }
       if (url.searchParams.get("reported") === "1") {
         whereClauses.push("reports_count > 0");
+      }
+      if (searchQuery) {
+        const numericId = /^\d+$/.test(searchQuery) ? parseInt(searchQuery, 10) : null;
+        if (numericId !== null) {
+          whereClauses.push("(id = ? OR nickname LIKE ? OR content LIKE ? OR country_code LIKE ?)");
+          const likeTerm = `%${searchQuery}%`;
+          queryBindings.push(numericId, likeTerm, likeTerm, likeTerm);
+        } else {
+          whereClauses.push("(nickname LIKE ? OR content LIKE ? OR country_code LIKE ?)");
+          const likeTerm = `%${searchQuery}%`;
+          queryBindings.push(likeTerm, likeTerm, likeTerm);
+        }
       }
     } else {
       // 普通访客：仅展示 published 状态
@@ -341,9 +358,9 @@ export async function onRequestGet(context) {
         whereClauses.push("country_code = ?");
         queryBindings.push(countryParam);
       }
-      if (emotionParam && emotionParam !== "all") {
+      if (safeEmotionParam) {
         whereClauses.push("emotion = ?");
-        queryBindings.push(emotionParam.toLowerCase());
+        queryBindings.push(safeEmotionParam);
       }
       if (typeParam && (typeParam === "text" || typeParam === "voice")) {
         whereClauses.push("content_type = ?");
@@ -390,9 +407,37 @@ export async function onRequestGet(context) {
       comments = commentsResult.results || [];
     }
 
-    // 5. 如果是管理员模式，额外附带系统统计数据
+    // 4.5 查询当前用户的点赞状态列表（解决刷新后点赞图标熄灭问题）
+    const postsList = postsResult.results || [];
+    let likedPostIds = [];
+    if (userIdParam && postsList.length > 0) {
+      const postIds = postsList.map((p) => p.id);
+      const placeholders = postIds.map(() => "?").join(",");
+      const likedRes = await db.prepare(
+        `SELECT post_id FROM likes WHERE user_id = ? AND post_id IN (${placeholders})`
+      ).bind(userIdParam, ...postIds).all();
+      likedPostIds = (likedRes.results || []).map((r) => r.post_id);
+    }
+
+    // 5. 如果是管理员模式，额外附带系统统计数据及举报原因明细
     let adminStats = null;
     if (adminAuthorized) {
+      const reportedPostIds = postsList.filter((p) => (p.reports_count || 0) > 0).map((p) => p.id);
+      if (reportedPostIds.length > 0) {
+        const placeholders = reportedPostIds.map(() => "?").join(",");
+        const reportsRes = await db.prepare(
+          `SELECT post_id, reason, status, created_at FROM reports WHERE post_id IN (${placeholders}) ORDER BY id DESC`
+        ).bind(...reportedPostIds).all();
+        const detailsMap = new Map();
+        for (const r of (reportsRes.results || [])) {
+          if (!detailsMap.has(r.post_id)) detailsMap.set(r.post_id, []);
+          detailsMap.get(r.post_id).push({ reason: r.reason, status: r.status, created_at: r.created_at });
+        }
+        postsList.forEach((p) => {
+          p.report_details = detailsMap.get(p.id) || [];
+        });
+      }
+
       const totalPosts = await db.prepare("SELECT COUNT(*) as cnt FROM posts WHERE status != 'deleted'").first();
       const reportedPosts = await db.prepare("SELECT COUNT(*) as cnt FROM posts WHERE reports_count > 0 AND status != 'deleted'").first();
       const hiddenPosts = await db.prepare("SELECT COUNT(*) as cnt FROM posts WHERE status = 'hidden'").first();
@@ -411,7 +456,8 @@ export async function onRequestGet(context) {
       countries: countriesResult.results || [],
       moods: moodsResult.results || [],
       total_count: totalCount,
-      posts: postsResult.results || [],
+      posts: postsList,
+      liked_post_ids: likedPostIds,
       comments: comments,
       admin_stats: adminStats,
     });
@@ -492,14 +538,17 @@ export async function onRequestPost(context) {
         const buffer = await file.arrayBuffer();
         const base64Audio = arrayBufferToBase64(buffer);
         const uuid = crypto.randomUUID();
-        const extension = (file.name && file.name.split(".").pop()) || "webm";
+        const rawExt = ((file.name && file.name.split(".").pop()) || "webm").toLowerCase().replace(/[^a-z0-9]/g, "");
+        const allowedExts = ["webm", "mp4", "m4a", "ogg", "wav"];
+        const extension = allowedExts.includes(rawExt) ? rawExt : "webm";
         mediaKey = `voices/${uuid}.${extension}`;
 
-        // 上传至 GitHub 仓库
-        await uploadToGitHub(env, mediaKey, base64Audio);
+        // 上传至 GitHub 仓库，并获取精确 Commit SHA 避免 jsDelivr @main 分支边缘缓存延迟
+        const uploadRes = await uploadToGitHub(env, mediaKey, base64Audio);
+        const commitRef = uploadRes?.commit?.sha || "main";
 
         // 生成 jsDelivr CDN 直链
-        mediaUrl = `https://cdn.jsdelivr.net/gh/${env.GITHUB_REPO}@main/${mediaKey}`;
+        mediaUrl = `https://cdn.jsdelivr.net/gh/${env.GITHUB_REPO}@${commitRef}/${mediaKey}`;
         if (content.length > 1000) {
           content = content.slice(0, 1000);
         }
@@ -615,7 +664,11 @@ export async function onRequestPost(context) {
       const { post_id: postId, status, reset_reports } = data;
       if (!postId) return errorResponse("Missing post_id");
 
+      const allowedStatuses = ["published", "hidden", "pending"];
       if (status) {
+        if (!allowedStatuses.includes(status)) {
+          return errorResponse("Invalid status value");
+        }
         await db.prepare("UPDATE posts SET status = ? WHERE id = ?").bind(status, postId).run();
       }
       if (reset_reports) {
