@@ -246,6 +246,18 @@
     .subsolar-coord { color: var(--accent-sun); font-weight: 500; font-variant-numeric: tabular-nums; }
     .dn-count { opacity: 0.7; font-size: 0.7rem; font-variant-numeric: tabular-nums; }
 
+    /* Hero bottom feather transition */
+    .hero-bottom-fade {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 88px;
+      background: linear-gradient(to bottom, transparent, var(--bg-space));
+      pointer-events: none;
+      z-index: 6;
+    }
+
     /* Animated Scroll Down Indicator (Gentle Chevron) */
     .scroll-indicator-wrap {
       position: absolute;
@@ -498,6 +510,25 @@
       gap: 1.75rem;
     }
 
+    /* Mood Spectrum Proportional Bar */
+    .mood-spectrum-bar {
+      display: flex;
+      width: 100%;
+      height: 6px;
+      border-radius: var(--radius-full);
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.05);
+      margin-bottom: 1rem;
+      gap: 2px;
+    }
+    .mood-spectrum-seg {
+      height: 100%;
+      transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
+      cursor: pointer;
+      min-width: 4px;
+    }
+    .mood-spectrum-seg:hover { opacity: 0.78; }
+
     /* Mood Weather Grid */
     .mood-capsule-grid {
       display: flex;
@@ -693,6 +724,16 @@
       border-radius: var(--radius-sm);
       font-size: var(--font-caption);
       color: var(--text-muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+    .tag-country:hover {
+      background: rgba(125, 211, 252, 0.1);
+      border-color: rgba(125, 211, 252, 0.3);
+      color: var(--accent-voice);
     }
 
     .tag-solar {
@@ -769,22 +810,125 @@
       display: flex;
       align-items: center;
       gap: 2.5px;
+      cursor: pointer;
     }
     .waveform-visual-bar {
       flex: 1;
       height: 25%;
       background: rgba(255, 255, 255, 0.16);
       border-radius: 2px;
-      transition: height 0.25s ease, background 0.25s ease;
+      transition: height 0.25s ease, background 0.2s ease;
+      pointer-events: none;
+    }
+    .waveform-visual-bar.played {
+      background: var(--accent-voice);
+      opacity: 0.95;
     }
     .voice-bar-player.playing .waveform-visual-bar {
       animation: waveGentle 1.2s infinite alternate ease-in-out;
-      background: var(--accent-voice);
-      opacity: 0.85;
+    }
+    .voice-bar-player.playing .waveform-visual-bar:not(.played) {
+      background: rgba(125, 211, 252, 0.32);
     }
     .voice-bar-player.playing .waveform-visual-bar:nth-child(2n) { animation-delay: 0.18s; }
     .voice-bar-player.playing .waveform-visual-bar:nth-child(3n) { animation-delay: 0.36s; }
     .voice-bar-player.playing .waveform-visual-bar:nth-child(4n) { animation-delay: 0.1s; }
+
+    .echo-card-item.radio-active {
+      border-color: rgba(125, 211, 252, 0.4);
+      box-shadow: 0 0 28px rgba(125, 211, 252, 0.12);
+    }
+
+    /* Load More & Radio Mini-Dock & Ambient Pill */
+    .load-more-wrap {
+      display: flex;
+      justify-content: center;
+      margin-top: 1.5rem;
+    }
+    .btn-load-more {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      padding: 0.55rem 1.6rem;
+      border-radius: var(--radius-full);
+      font-size: var(--font-caption);
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn-load-more:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: var(--border-hover);
+      color: var(--text-main);
+    }
+    .btn-load-more:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .radio-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(125, 211, 252, 0.08);
+      border: 1px solid rgba(125, 211, 252, 0.24);
+      color: var(--accent-voice);
+      padding: 0.26rem 0.75rem;
+      border-radius: var(--radius-full);
+      font-size: var(--font-caption);
+      cursor: pointer;
+      font-family: inherit;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+    .radio-pill-btn:hover { background: rgba(125, 211, 252, 0.16); }
+    .radio-pill-btn.active {
+      background: rgba(125, 211, 252, 0.22);
+      border-color: var(--accent-voice);
+      color: #FFFFFF;
+    }
+
+    .ambient-pill-btn {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+      padding: 0.35rem 0.75rem;
+      border-radius: var(--radius-full);
+      font-size: var(--font-caption);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+    .ambient-pill-btn:hover { background: var(--bg-surface-hover); color: var(--text-main); border-color: var(--border-hover); }
+    .ambient-pill-btn.active { background: rgba(125, 211, 252, 0.12); border-color: rgba(125, 211, 252, 0.35); color: var(--accent-voice); }
+
+    .radio-mini-dock {
+      position: fixed;
+      bottom: 2.25rem;
+      left: 2rem;
+      z-index: 95;
+      display: none;
+      align-items: center;
+      gap: 0.75rem;
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(125, 211, 252, 0.3);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      padding: 0.55rem 1rem;
+      border-radius: var(--radius-full);
+      box-shadow: var(--shadow-soft);
+      max-width: calc(100vw - 7.5rem);
+    }
+    .radio-mini-dock.active { display: flex; }
+    .radio-dock-text {
+      font-size: var(--font-caption);
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 220px;
+    }
 
     .voice-sec-label {
       font-size: var(--font-caption);
@@ -1397,6 +1541,9 @@
       .filter-pill-btn { padding: 0.25rem 0.55rem; }
 
       .fab-button { bottom: 1.25rem; right: 1.25rem; width: 52px; height: 52px; }
+      .ambient-pill-btn .ambient-label { display: none; }
+      .radio-mini-dock { bottom: 1.25rem; left: 0.85rem; max-width: calc(100vw - 5.5rem); padding: 0.45rem 0.75rem; }
+      .radio-dock-text { max-width: 130px; }
 
       /* Composer full-screen on mobile */
       .sheet-modal {
@@ -1445,6 +1592,11 @@
       </div>
 
       <div class="header-user-actions">
+        <button class="ambient-pill-btn" id="btn-ambient-audio" title="环境声景">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+          <span class="ambient-label" id="ambient-audio-label" data-i18n="ambient_off">声景</span>
+        </button>
+
         <select id="lang-select" class="lang-dropdown" title="Language">
           <option value="zh">简体中文</option>
           <option value="en">English</option>
@@ -1504,6 +1656,8 @@
         <path d="M7 7l5 5 5-5"/>
       </svg>
     </div>
+
+    <div class="hero-bottom-fade"></div>
   </section>
 
   <!-- Scroll Anchor -->
@@ -1520,6 +1674,7 @@
           <span class="subtitle-md" data-i18n="world_mood_title">世界情绪天气</span>
           <span class="caption-sm" id="mood-summary">...</span>
         </div>
+        <div class="mood-spectrum-bar" id="mood-spectrum-bar"></div>
         <div class="mood-capsule-grid" id="mood-container">
           <!-- Populated by JS -->
         </div>
@@ -1543,6 +1698,11 @@
         </div>
 
         <div class="stream-filter-tabs">
+          <button class="radio-pill-btn" id="btn-night-radio">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/></svg>
+            <span data-i18n="btn_night_radio">深夜电台</span>
+          </button>
+          <div class="filter-divider"></div>
           <button class="filter-pill-btn active" data-type="all" data-i18n="filter_all">全部</button>
           <button class="filter-pill-btn" data-type="voice" data-i18n="filter_voice">声音</button>
           <button class="filter-pill-btn" data-type="text" data-i18n="filter_text">文字</button>
@@ -1591,8 +1751,25 @@
           <div class="skeleton-line medium"></div>
         </div>
       </div>
+
+      <!-- Load More Pagination -->
+      <div class="load-more-wrap" id="load-more-wrap" style="display: none;">
+        <button class="btn-load-more" id="btn-load-more" data-i18n="btn_load_more">加载更多回声</button>
+      </div>
     </section>
   </main>
+
+  <!-- Night Radio Floating Mini-Dock -->
+  <div class="radio-mini-dock" id="radio-mini-dock">
+    <svg class="icon icon-sm" style="color: var(--accent-voice);" viewBox="0 0 24 24"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/></svg>
+    <span class="radio-dock-text" id="radio-dock-text">...</span>
+    <button class="tool-btn" id="btn-radio-next" style="width:28px;height:28px;" title="Next">
+      <svg class="icon icon-sm" viewBox="0 0 24 24"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
+    </button>
+    <button class="tool-btn" id="btn-radio-stop" style="width:28px;height:28px;" title="Stop">
+      <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="18" x2="6" y1="6" y2="18"/><line x1="6" x2="18" y1="6" y2="18"/></svg>
+    </button>
+  </div>
 
   <!-- ================= 3. FLOATING ACTION BUTTON (FAB) ================= -->
   <button class="fab-button" id="fab-compose" title="发射回声" aria-label="发射回声">
@@ -1810,7 +1987,7 @@
 
   <!-- ================= 11. MINIMAL FOOTER ================= -->
   <footer class="site-bottom-footer">
-    WORLD ECHO &copy; 2024 &middot; <a href="https://github.com" target="_blank" rel="noopener">Open Source</a> &middot; <a href="https://github.com" target="_blank" rel="noopener">GitHub</a>
+    WORLD ECHO &copy; 2026 &middot; <a href="https://github.com/2713637818qqcom-ctrl/world-echo" target="_blank" rel="noopener">Open Source</a> &middot; <a href="https://github.com/2713637818qqcom-ctrl/world-echo" target="_blank" rel="noopener">GitHub</a>
   </footer>
 
   <script>
@@ -1881,6 +2058,22 @@
         btn_prev: "上一步", btn_next: "下一步",
         globe_tooltip_status_day: "日照之下", globe_tooltip_status_night: "夜幕之下",
         globe_tooltip_echoes: "回声", globe_tooltip_voices: "声音",
+        btn_load_more: "加载更多回声", loading_more: "接收更多回声中...",
+        btn_night_radio: "深夜电台", radio_listening: "电台 · {nick} ({country})", radio_no_voice: "当前流中暂无语音回声",
+        ambient_off: "声景", ambient_rain: "雨夜", ambient_space: "深空",
+        btn_share: "分享", share_copied: "直达链接已复制",
+        confirm_delete: "确定要永久销毁这条回声吗？若包含声音，将同步彻底清除。",
+        toast_spin_on: "自转已开启", toast_spin_off: "自转已暂停",
+        toast_sun_focus: "已对准太阳直射点: {lat}°, {lng}°", toast_refreshed: "已刷新",
+        toast_sent: "回声已送达世界", toast_deleted: "回声已销毁",
+        toast_nick_updated: "代号已更新", toast_need_voice: "请先录制一段声音",
+        toast_need_text: "请输入文字信笺内容", toast_mic_error: "无法访问麦克风，请检查浏览器权限",
+        toast_audio_error: "音频加载失败", toast_reply_sent: "回复已送达",
+        toast_report_sent: "已收到举报，系统将进行核验", toast_code_copied: "身份恢复码已复制",
+        toast_identity_restored: "身份已恢复，正在载入...", toast_identity_invalid: "凭据格式不正确",
+        toast_code_parse_err: "恢复码解析失败", toast_lang_switched: "语言已切换",
+        loading_comments: "接收回复中...", load_comments_err: "加载回复失败",
+        tooltip_toggle_spin: "切换地球自转", tooltip_focus_sun: "聚焦太阳直射点", tooltip_reset_view: "全球全景视角",
       },
       en: {
         site_title: "WORLD ECHO", site_subtitle: "World Echo · Serene Haven",
@@ -1932,6 +2125,22 @@
         btn_prev: "Previous", btn_next: "Next",
         globe_tooltip_status_day: "In daylight", globe_tooltip_status_night: "In nightfall",
         globe_tooltip_echoes: "Echoes", globe_tooltip_voices: "Voices",
+        btn_load_more: "Load More Echoes", loading_more: "Tuning more echoes...",
+        btn_night_radio: "Night Radio", radio_listening: "Radio · {nick} ({country})", radio_no_voice: "No voice echoes available right now",
+        ambient_off: "Ambient", ambient_rain: "Rain", ambient_space: "Deep Space",
+        btn_share: "Share", share_copied: "Echo link copied",
+        confirm_delete: "Permanently destroy this echo? Voice audio will also be deleted from storage.",
+        toast_spin_on: "Auto-rotation resumed", toast_spin_off: "Auto-rotation paused",
+        toast_sun_focus: "Focused on subsolar point: {lat}°, {lng}°", toast_refreshed: "Refreshed",
+        toast_sent: "Echo transmitted to the world", toast_deleted: "Echo destroyed",
+        toast_nick_updated: "Handle updated", toast_need_voice: "Please record a voice echo first",
+        toast_need_text: "Please write something first", toast_mic_error: "Microphone access denied",
+        toast_audio_error: "Failed to load audio", toast_reply_sent: "Reply sent",
+        toast_report_sent: "Report submitted for review", toast_code_copied: "Recovery code copied",
+        toast_identity_restored: "Identity restored, reloading...", toast_identity_invalid: "Invalid credential format",
+        toast_code_parse_err: "Failed to parse recovery code", toast_lang_switched: "Language updated",
+        loading_comments: "Loading replies...", load_comments_err: "Failed to load replies",
+        tooltip_toggle_spin: "Toggle auto-rotation", tooltip_focus_sun: "Focus subsolar point", tooltip_reset_view: "Global view",
       },
       ja: {
         site_title: "WORLD ECHO", site_subtitle: "ワールドエコー · 静謐の彼方",
@@ -1981,6 +2190,22 @@
         btn_prev: "前へ", btn_next: "次へ",
         globe_tooltip_status_day: "日中", globe_tooltip_status_night: "夜間",
         globe_tooltip_echoes: "エコー", globe_tooltip_voices: "音声",
+        btn_load_more: "さらに読み込む", loading_more: "受信中...",
+        btn_night_radio: "深夜ラジオ", radio_listening: "再生中 · {nick} ({country})", radio_no_voice: "音声エコーが見つかりません",
+        ambient_off: "環境音", ambient_rain: "雨音", ambient_space: "深宇宙",
+        btn_share: "共有", share_copied: "リンクをコピーしました",
+        confirm_delete: "このエコーを完全に削除しますか？音声ファイルも消去されます。",
+        toast_spin_on: "自転を再開しました", toast_spin_off: "自転を一時停止しました",
+        toast_sun_focus: "太陽直下点へ移動: {lat}°, {lng}°", toast_refreshed: "更新しました",
+        toast_sent: "エコーを世界へ届けました", toast_deleted: "削除しました",
+        toast_nick_updated: "ニックネームを更新しました", toast_need_voice: "先に音声を録音してください",
+        toast_need_text: "テキストを入力してください", toast_mic_error: "マイクへのアクセスが拒否されました",
+        toast_audio_error: "音声の読み込みに失敗しました", toast_reply_sent: "返信を送信しました",
+        toast_report_sent: "通報を受け付けました", toast_code_copied: "復元コードをコピーしました",
+        toast_identity_restored: "IDを復元しました、再読み込み中...", toast_identity_invalid: "形式が正しくありません",
+        toast_code_parse_err: "復元コードの解析に失敗しました", toast_lang_switched: "言語を切り替えました",
+        loading_comments: "返信を読み込み中...", load_comments_err: "読み込み失敗",
+        tooltip_toggle_spin: "自転切り替え", tooltip_focus_sun: "太陽直下点にフォーカス", tooltip_reset_view: "地球全体を表示",
       },
       ko: {
         site_title: "WORLD ECHO", site_subtitle: "월드 에코 · 고요한 울림",
@@ -2030,6 +2255,22 @@
         btn_prev: "이전", btn_next: "다음",
         globe_tooltip_status_day: "낮 시간", globe_tooltip_status_night: "밤 시간",
         globe_tooltip_echoes: "에코", globe_tooltip_voices: "음성",
+        btn_load_more: "에코 더 보기", loading_more: "불러오는 중...",
+        btn_night_radio: "심야 라디오", radio_listening: "라디오 · {nick} ({country})", radio_no_voice: "재생할 음성 에코가 없습니다",
+        ambient_off: "배경음", ambient_rain: "빗소리", ambient_space: "심우주",
+        btn_share: "공유", share_copied: "링크가 복사되었습니다",
+        confirm_delete: "이 에코를 영구 삭제하시겠습니까? 음성 파일도 함께 삭제됩니다.",
+        toast_spin_on: "지구 자전 시작", toast_spin_off: "지구 자전 일시정지",
+        toast_sun_focus: "태양 직하점 포커스: {lat}°, {lng}°", toast_refreshed: "새로고침 완료",
+        toast_sent: "에코가 전송되었습니다", toast_deleted: "삭제되었습니다",
+        toast_nick_updated: "닉네임이 변경되었습니다", toast_need_voice: "먼저 음성을 녹음해 주세요",
+        toast_need_text: "내용을 입력해 주세요", toast_mic_error: "마이크 권한을 확인해 주세요",
+        toast_audio_error: "오디오 재생 실패", toast_reply_sent: "답글이 등록되었습니다",
+        toast_report_sent: "신고가 접수되었습니다", toast_code_copied: "복원 코드가 복사되었습니다",
+        toast_identity_restored: "신원이 복원되었습니다...", toast_identity_invalid: "잘못된 형식입니다",
+        toast_code_parse_err: "복원 코드 해석 실패", toast_lang_switched: "언어가 변경되었습니다",
+        loading_comments: "답글 불러오는 중...", load_comments_err: "불러오기 실패",
+        tooltip_toggle_spin: "자전 전환", tooltip_focus_sun: "태양 직하점 보기", tooltip_reset_view: "전체 보기",
       },
       es: {
         site_title: "WORLD ECHO", site_subtitle: "World Echo · Calma Profunda",
@@ -2076,6 +2317,22 @@
         btn_prev: "Anterior", btn_next: "Siguiente",
         globe_tooltip_status_day: "De día", globe_tooltip_status_night: "De noche",
         globe_tooltip_echoes: "Ecos", globe_tooltip_voices: "Voces",
+        btn_load_more: "Cargar más ecos", loading_more: "Cargando...",
+        btn_night_radio: "Radio Nocturna", radio_listening: "Radio · {nick} ({country})", radio_no_voice: "No hay ecos de voz",
+        ambient_off: "Ambiente", ambient_rain: "Lluvia", ambient_space: "Espacio",
+        btn_share: "Compartir", share_copied: "Enlace copiado",
+        confirm_delete: "¿Eliminar este eco permanentemente?",
+        toast_spin_on: "Rotación activada", toast_spin_off: "Rotación pausada",
+        toast_sun_focus: "Punto subsolar: {lat}°, {lng}°", toast_refreshed: "Actualizado",
+        toast_sent: "Eco enviado", toast_deleted: "Eco eliminado",
+        toast_nick_updated: "Apodo actualizado", toast_need_voice: "Graba una voz primero",
+        toast_need_text: "Escribe un mensaje primero", toast_mic_error: "Sin acceso al micrófono",
+        toast_audio_error: "Error al cargar el audio", toast_reply_sent: "Respuesta enviada",
+        toast_report_sent: "Reporte enviado", toast_code_copied: "Código copiado",
+        toast_identity_restored: "Identidad restaurada...", toast_identity_invalid: "Formato inválido",
+        toast_code_parse_err: "Error al leer el código", toast_lang_switched: "Idioma actualizado",
+        loading_comments: "Cargando respuestas...", load_comments_err: "Error al cargar",
+        tooltip_toggle_spin: "Alternar rotación", tooltip_focus_sun: "Enfocar sol", tooltip_reset_view: "Vista global",
       },
       fr: {
         site_title: "WORLD ECHO", site_subtitle: "World Echo · Havre de Paix",
@@ -2122,6 +2379,22 @@
         btn_prev: "Précédent", btn_next: "Suivant",
         globe_tooltip_status_day: "En journée", globe_tooltip_status_night: "La nuit",
         globe_tooltip_echoes: "Échos", globe_tooltip_voices: "Voix",
+        btn_load_more: "Charger plus d'échos", loading_more: "Chargement...",
+        btn_night_radio: "Radio Nocturne", radio_listening: "Radio · {nick} ({country})", radio_no_voice: "Aucun écho vocal disponible",
+        ambient_off: "Ambiance", ambient_rain: "Pluie", ambient_space: "Espace",
+        btn_share: "Partager", share_copied: "Lien copié",
+        confirm_delete: "Supprimer cet écho définitivement ?",
+        toast_spin_on: "Rotation activée", toast_spin_off: "Rotation en pause",
+        toast_sun_focus: "Point sub-solaire : {lat}°, {lng}°", toast_refreshed: "Actualisé",
+        toast_sent: "Écho envoyé", toast_deleted: "Écho supprimé",
+        toast_nick_updated: "Pseudonyme mis à jour", toast_need_voice: "Enregistrez d'abord une voix",
+        toast_need_text: "Écrivez d'abord un texte", toast_mic_error: "Accès micro refusé",
+        toast_audio_error: "Erreur de lecture audio", toast_reply_sent: "Réponse envoyée",
+        toast_report_sent: "Signalement envoyé", toast_code_copied: "Code copié",
+        toast_identity_restored: "Identité restaurée...", toast_identity_invalid: "Format invalide",
+        toast_code_parse_err: "Échec de lecture", toast_lang_switched: "Langue modifiée",
+        loading_comments: "Chargement des réponses...", load_comments_err: "Échec du chargement",
+        tooltip_toggle_spin: "Rotation", tooltip_focus_sun: "Point solaire", tooltip_reset_view: "Vue globale",
       },
       de: {
         site_title: "WORLD ECHO", site_subtitle: "World Echo · Stille Einkehr",
@@ -2168,6 +2441,22 @@
         btn_prev: "Zurück", btn_next: "Weiter",
         globe_tooltip_status_day: "Bei Tageslicht", globe_tooltip_status_night: "Bei Nacht",
         globe_tooltip_echoes: "Echos", globe_tooltip_voices: "Stimmen",
+        btn_load_more: "Mehr laden", loading_more: "Lade weitere...",
+        btn_night_radio: "Nachtradio", radio_listening: "Radio · {nick} ({country})", radio_no_voice: "Keine Sprach-Echos gefunden",
+        ambient_off: "Klang", ambient_rain: "Regen", ambient_space: "All",
+        btn_share: "Teilen", share_copied: "Link kopiert",
+        confirm_delete: "Dieses Echo dauerhaft löschen?",
+        toast_spin_on: "Rotation aktiv", toast_spin_off: "Rotation pausiert",
+        toast_sun_focus: "Subsolarer Punkt: {lat}°, {lng}°", toast_refreshed: "Aktualisiert",
+        toast_sent: "Echo gesendet", toast_deleted: "Gelöscht",
+        toast_nick_updated: "Name aktualisiert", toast_need_voice: "Bitte zuerst aufnehmen",
+        toast_need_text: "Bitte Text eingeben", toast_mic_error: "Kein Mikrofonzugriff",
+        toast_audio_error: "Audiofehler", toast_reply_sent: "Antwort gesendet",
+        toast_report_sent: "Meldung gesendet", toast_code_copied: "Code kopiert",
+        toast_identity_restored: "Identität wiederhergestellt...", toast_identity_invalid: "Ungültiges Format",
+        toast_code_parse_err: "Fehler beim Parsen", toast_lang_switched: "Sprache geändert",
+        loading_comments: "Lade Antworten...", load_comments_err: "Ladefehler",
+        tooltip_toggle_spin: "Rotation umschalten", tooltip_focus_sun: "Sonnenpunkt", tooltip_reset_view: "Globale Ansicht",
       },
       ru: {
         site_title: "WORLD ECHO", site_subtitle: "World Echo · Тихая гавань",
@@ -2214,6 +2503,22 @@
         btn_prev: "Назад", btn_next: "Далее",
         globe_tooltip_status_day: "При свете дня", globe_tooltip_status_night: "Ночью",
         globe_tooltip_echoes: "Эхо", globe_tooltip_voices: "Голоса",
+        btn_load_more: "Загрузить ещё", loading_more: "Загрузка...",
+        btn_night_radio: "Ночное радио", radio_listening: "Радио · {nick} ({country})", radio_no_voice: "Нет голосового эха",
+        ambient_off: "Фон", ambient_rain: "Дождь", ambient_space: "Космос",
+        btn_share: "Поделиться", share_copied: "Ссылка скопирована",
+        confirm_delete: "Удалить это эхо навсегда?",
+        toast_spin_on: "Вращение включено", toast_spin_off: "Вращение на паузе",
+        toast_sun_focus: "Зенит Солнца: {lat}°, {lng}°", toast_refreshed: "Обновлено",
+        toast_sent: "Эхо отправлено", toast_deleted: "Удалено",
+        toast_nick_updated: "Позывной обновлён", toast_need_voice: "Сначала запишите голос",
+        toast_need_text: "Введите текст", toast_mic_error: "Нет доступа к микрофону",
+        toast_audio_error: "Ошибка аудио", toast_reply_sent: "Отклик отправлен",
+        toast_report_sent: "Жалоба отправлена", toast_code_copied: "Код скопирован",
+        toast_identity_restored: "Ключ восстановлен...", toast_identity_invalid: "Неверный формат",
+        toast_code_parse_err: "Ошибка разбора кода", toast_lang_switched: "Язык изменён",
+        loading_comments: "Загрузка откликов...", load_comments_err: "Ошибка загрузки",
+        tooltip_toggle_spin: "Вращение Земли", tooltip_focus_sun: "К Солнцу", tooltip_reset_view: "Весь мир",
       },
       ar: {
         site_title: "WORLD ECHO", site_subtitle: "صدى العالم · ملاذ السكينة",
@@ -2260,12 +2565,31 @@
         btn_prev: "السابق", btn_next: "التالي",
         globe_tooltip_status_day: "في وضح النهار", globe_tooltip_status_night: "في الليل",
         globe_tooltip_echoes: "أصداء", globe_tooltip_voices: "أصوات",
+        btn_load_more: "تحميل المزيد", loading_more: "جارٍ التحميل...",
+        btn_night_radio: "راديو الليل", radio_listening: "راديو · {nick} ({country})", radio_no_voice: "لا توجد أصداء صوتية",
+        ambient_off: "الأجواء", ambient_rain: "مطر", ambient_space: "فضاء",
+        btn_share: "مشاركة", share_copied: "تم نسخ الرابط",
+        confirm_delete: "حذف هذا الصدى نهائياً؟",
+        toast_spin_on: "تم تشغيل الدوران", toast_spin_off: "تم إيقاف الدوران",
+        toast_sun_focus: "نقطة تعامد الشمس: {lat}°, {lng}°", toast_refreshed: "تم التحديث",
+        toast_sent: "تم إرسال الصدى", toast_deleted: "تم الحذف",
+        toast_nick_updated: "تم تحديث الاسم", toast_need_voice: "سجّل صوتاً أولاً",
+        toast_need_text: "اكتب نصاً أولاً", toast_mic_error: "تعذر الوصول للميكروفون",
+        toast_audio_error: "فشل تحميل الصوت", toast_reply_sent: "تم إرسال الرد",
+        toast_report_sent: "تم إرسال البلاغ", toast_code_copied: "تم نسخ الرمز",
+        toast_identity_restored: "تمت استعادة الهوية...", toast_identity_invalid: "صيغة غير صالحة",
+        toast_code_parse_err: "فشل قراءة الرمز", toast_lang_switched: "تم تغيير اللغة",
+        loading_comments: "جارٍ تحميل الردود...", load_comments_err: "فشل التحميل",
+        tooltip_toggle_spin: "تبديل الدوران", tooltip_focus_sun: "التركيز على الشمس", tooltip_reset_view: "عرض عالمي",
       }
     };
 
-    // ================= 全局核心国家与经纬度映射表 =================
+    // ================= 全局国家与地区经纬度映射表（严格符合主权与地区规范） =================
     const COUNTRY_COORDINATES = {
       "CN": { name: "中国", lat: 35.8617, lng: 104.1954 },
+      "TW": { name: "中国台湾", lat: 23.6978, lng: 120.9605 },
+      "HK": { name: "中国香港", lat: 22.3193, lng: 114.1694 },
+      "MO": { name: "中国澳门", lat: 22.1987, lng: 113.5439 },
       "US": { name: "美国", lat: 37.0902, lng: -95.7129 },
       "JP": { name: "日本", lat: 36.2048, lng: 138.2529 },
       "GB": { name: "英国", lat: 55.3781, lng: -3.4360 },
@@ -2306,8 +2630,62 @@
       "NG": { name: "尼日利亚", lat: 9.0820, lng: 8.6753 },
       "GR": { name: "希腊", lat: 39.0742, lng: 21.8243 },
       "PT": { name: "葡萄牙", lat: 39.3999, lng: -8.2245 },
+      "UA": { name: "乌克兰", lat: 48.3794, lng: 31.1656 },
+      "FI": { name: "芬兰", lat: 61.9241, lng: 25.7482 },
+      "DK": { name: "丹麦", lat: 56.2639, lng: 9.5018 },
+      "IE": { name: "爱尔兰", lat: 53.1424, lng: -7.6921 },
+      "IS": { name: "冰岛", lat: 64.9631, lng: -19.0208 },
+      "CZ": { name: "捷克", lat: 49.8175, lng: 15.4730 },
+      "HU": { name: "匈牙利", lat: 47.1625, lng: 19.5033 },
+      "RO": { name: "罗马尼亚", lat: 45.9432, lng: 24.9668 },
+      "BG": { name: "保加利亚", lat: 42.7339, lng: 25.4858 },
+      "RS": { name: "塞尔维亚", lat: 44.0165, lng: 21.0059 },
+      "HR": { name: "克罗地亚", lat: 45.1000, lng: 15.2000 },
+      "SK": { name: "斯洛伐克", lat: 48.6690, lng: 19.6990 },
+      "SI": { name: "斯洛文尼亚", lat: 46.1512, lng: 14.9955 },
+      "LT": { name: "立陶宛", lat: 55.1694, lng: 23.8813 },
+      "LV": { name: "拉脱维亚", lat: 56.8796, lng: 24.6032 },
+      "EE": { name: "爱沙尼亚", lat: 58.5953, lng: 25.0136 },
+      "BY": { name: "白俄罗斯", lat: 53.7098, lng: 27.9534 },
+      "IL": { name: "以色列", lat: 31.0461, lng: 34.8516 },
+      "JO": { name: "约旦", lat: 30.5852, lng: 36.2384 },
+      "QA": { name: "卡塔尔", lat: 25.3548, lng: 51.1839 },
+      "KW": { name: "科威特", lat: 29.3117, lng: 47.4818 },
+      "OM": { name: "阿曼", lat: 21.4735, lng: 55.9754 },
+      "IR": { name: "伊朗", lat: 32.4279, lng: 53.6880 },
+      "IQ": { name: "伊拉克", lat: 33.2232, lng: 43.6793 },
+      "KZ": { name: "哈萨克斯坦", lat: 48.0196, lng: 66.9237 },
+      "UZ": { name: "乌兹别克斯坦", lat: 41.3775, lng: 64.5853 },
+      "MN": { name: "蒙古", lat: 46.8625, lng: 103.8467 },
+      "BD": { name: "孟加拉国", lat: 23.6850, lng: 90.3563 },
+      "LK": { name: "斯里兰卡", lat: 7.8731, lng: 80.7718 },
+      "NP": { name: "尼泊尔", lat: 28.3949, lng: 84.1240 },
+      "MM": { name: "缅甸", lat: 21.9162, lng: 95.9560 },
+      "KH": { name: "柬埔寨", lat: 12.5657, lng: 104.9910 },
+      "LA": { name: "老挝", lat: 19.8563, lng: 102.4955 },
+      "PE": { name: "秘鲁", lat: -9.1900, lng: -75.0152 },
+      "VE": { name: "委内瑞拉", lat: 6.4238, lng: -66.5897 },
+      "EC": { name: "厄瓜多尔", lat: -1.8312, lng: -78.1834 },
+      "UY": { name: "乌拉圭", lat: -32.5228, lng: -55.7658 },
+      "PY": { name: "巴拉圭", lat: -23.4425, lng: -58.4438 },
+      "BO": { name: "玻利维亚", lat: -16.2902, lng: -63.5887 },
+      "CR": { name: "哥斯达黎加", lat: 9.7489, lng: -83.7534 },
+      "PA": { name: "巴拿马", lat: 8.5380, lng: -80.7821 },
+      "CU": { name: "古巴", lat: 21.5218, lng: -77.7812 },
+      "MA": { name: "摩洛哥", lat: 31.7917, lng: -7.0926 },
+      "DZ": { name: "阿尔及利亚", lat: 28.0339, lng: 1.6596 },
+      "TN": { name: "突尼斯", lat: 33.8869, lng: 9.5375 },
+      "KE": { name: "肯尼亚", lat: -0.0236, lng: 37.9062 },
+      "ET": { name: "埃塞俄比亚", lat: 9.1450, lng: 40.4897 },
+      "GH": { name: "加纳", lat: 7.9465, lng: -1.0232 },
+      "TZ": { name: "坦桑尼亚", lat: -6.3690, lng: 34.8888 },
       "UN": { name: "深空孤岛", lat: 0.0, lng: 0.0 },
     };
+
+    function getCountryDisplayName(code) {
+      if (!code || code === "UN") return t("deep_space_island");
+      return COUNTRY_COORDINATES[code] ? COUNTRY_COORDINATES[code].name : code;
+    }
 
     // ================= 全局状态管理器 =================
     const state = {
@@ -2325,6 +2703,8 @@
       composerStep: 1,
       selectedEmotion: "calm",
       recordingBlob: null,
+      recordingExt: "webm",
+      recordingPreviewUrl: null,
       recordingDuration: 0,
       isRecording: false,
       mediaRecorder: null,
@@ -2334,14 +2714,29 @@
       animFrameId: null,
       globe: null,
       globeMaterial: null,
+      starField: null,
+      glowObjects: [],
       currentPlayingAudio: null,
       reportingPostId: null,
       commentingPostId: null,
+      commentAudio: null,
       sunPosition: { lat: 0, lng: 0 },
       countryDayNightMap: {},
       cachedPosts: [],
       cachedMoods: [],
       cachedCountries: [],
+      likedPostIds: new Set(),
+      limit: 20,
+      offset: 0,
+      totalCount: 0,
+      isLoadingMore: false,
+      radioActive: false,
+      radioQueue: [],
+      radioIndex: -1,
+      ambientMode: "off", // off | rain | space
+      ambientCtx: null,
+      ambientGain: null,
+      ambientNodes: [],
     };
 
     // 翻译辅助函数
@@ -2395,6 +2790,7 @@
       localStorage.setItem("we_lang", lang);
       document.getElementById("lang-select").value = lang;
       document.documentElement.lang = lang === "zh" ? "zh-CN" : lang;
+      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
 
       document.querySelectorAll("[data-i18n]").forEach(el => {
         el.textContent = t(el.dataset.i18n);
@@ -2407,6 +2803,15 @@
       document.querySelectorAll("#report-reason-select option[data-i18n]").forEach(opt => {
         opt.textContent = t(opt.dataset.i18n);
       });
+
+      // Localized button tooltips & ambient label
+      const btnSpin = document.getElementById("btn-toggle-spin");
+      const btnSun = document.getElementById("btn-focus-sun");
+      const btnReset = document.getElementById("btn-reset-view");
+      if (btnSpin) btnSpin.title = t("tooltip_toggle_spin");
+      if (btnSun) btnSun.title = t("tooltip_focus_sun");
+      if (btnReset) btnReset.title = t("tooltip_reset_view");
+      updateAmbientButtonUI();
 
       renderEmotionSelector();
       renderMoodWeather(state.cachedMoods);
@@ -2433,7 +2838,7 @@
 
       document.getElementById("lang-select").addEventListener("change", (e) => {
         setLanguage(e.target.value);
-        showToast("Language updated");
+        showToast(t("toast_lang_switched"));
       });
     }
 
@@ -2591,12 +2996,115 @@
           state.nickname = d.nickname;
           localStorage.setItem("we_nickname", d.nickname);
           document.getElementById("current-nickname-display").textContent = d.nickname;
-          showToast("代号已更新");
+          showToast(t("toast_nick_updated"));
         } else {
-          showToast(d.error || "更新失败");
+          showToast(d.error || "Failed");
         }
       } catch (e) {
-        showToast("网络请求失败");
+        showToast("Network error");
+      }
+    }
+
+    function getResponsiveGlobeAltitude() {
+      const container = document.getElementById("globe-container");
+      const w = (container && container.clientWidth) || window.innerWidth;
+      const h = (container && container.clientHeight) || window.innerHeight;
+      const aspect = w / Math.max(h, 1);
+      return aspect < 1 ? Math.min(3.4, Math.max(2.6, 2.35 / aspect)) : 2.2;
+    }
+
+    // 3D 程序化深空立体星海粒子系统（替代静态模糊贴图）
+    function createProceduralStarfield() {
+      const starCount = 1800;
+      const positions = new Float32Array(starCount * 3);
+      const colors = new Float32Array(starCount * 3);
+      const palette = [
+        new THREE.Color("#FFFFFF"),
+        new THREE.Color("#CBD5E1"),
+        new THREE.Color("#7DD3FC"),
+        new THREE.Color("#FDE68A"),
+      ];
+
+      for (let i = 0; i < starCount; i++) {
+        const radius = 450 + Math.random() * 450;
+        const theta = Math.random() * Math.PI * 2;
+        const phi = Math.acos(2 * Math.random() - 1);
+        positions[i * 3] = radius * Math.sin(phi) * Math.cos(theta);
+        positions[i * 3 + 1] = radius * Math.sin(phi) * Math.sin(theta);
+        positions[i * 3 + 2] = radius * Math.cos(phi);
+
+        const c = palette[Math.floor(Math.random() * palette.length)];
+        const dim = 0.45 + Math.random() * 0.55;
+        colors[i * 3] = c.r * dim;
+        colors[i * 3 + 1] = c.g * dim;
+        colors[i * 3 + 2] = c.b * dim;
+      }
+
+      const geometry = new THREE.BufferGeometry();
+      geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+      geometry.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+
+      const material = new THREE.PointsMaterial({
+        size: 3.4,
+        map: getGlowTexture(),
+        vertexColors: true,
+        transparent: true,
+        opacity: 0.78,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+        sizeAttenuation: true,
+      });
+
+      const stars = new THREE.Points(geometry, material);
+      stars.name = "procedural-starfield";
+      return stars;
+    }
+
+    // 选中地区脉冲光环与地球双向飞行联动
+    function highlightGlobeCoordinate(lat, lng, color = "#7DD3FC") {
+      if (!state.globe) return;
+      state.globe
+        .ringsData([{ lat, lng, maxR: 5.5, propagationSpeed: 2.2, repeatPeriod: 1500, color }])
+        .ringColor(d => t => {
+          const c = new THREE.Color(d.color || "#7DD3FC");
+          return `rgba(${Math.round(c.r * 255)}, ${Math.round(c.g * 255)}, ${Math.round(c.b * 255)}, ${Math.max(0, 1 - t)})`;
+        })
+        .ringMaxRadius("maxR")
+        .ringPropagationSpeed("propagationSpeed")
+        .ringRepeatPeriod("repeatPeriod");
+    }
+
+    function flyToCountry(cCode, { reloadStream = true, scrollToTop = false } = {}) {
+      if (!cCode || cCode === "ALL") {
+        state.filterCountry = "ALL";
+        state.offset = 0;
+        if (state.globe) {
+          state.globe.ringsData([]);
+          state.globe.pointOfView({ lat: 20, lng: 0, altitude: getResponsiveGlobeAltitude() }, 1000);
+        }
+        updateActiveCountryUI();
+        if (reloadStream) loadEchoStream(false);
+        return;
+      }
+
+      const coord = COUNTRY_COORDINATES[cCode] || COUNTRY_COORDINATES["UN"];
+      state.filterCountry = cCode;
+      state.offset = 0;
+      if (state.globe) {
+        if (cCode !== "UN") {
+          state.globe.pointOfView({ lat: coord.lat, lng: coord.lng, altitude: 1.65 }, 1000);
+          highlightGlobeCoordinate(coord.lat, coord.lng, "#7DD3FC");
+        } else {
+          state.globe.ringsData([]);
+        }
+      }
+      if (scrollToTop) {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      updateActiveCountryUI();
+      showToast(`→ ${getCountryDisplayName(cCode)}`);
+      if (reloadStream) {
+        loadEchoStream(false);
       }
     }
 
@@ -2621,20 +3129,18 @@
 
       state.globeMaterial = globeMaterial;
 
-      function getResponsiveGlobeAltitude() {
-        const w = container.clientWidth || window.innerWidth;
-        const h = container.clientHeight || window.innerHeight;
-        const aspect = w / Math.max(h, 1);
-        return aspect < 1 ? Math.min(3.4, Math.max(2.6, 2.35 / aspect)) : 2.2;
-      }
-
       const globe = Globe()(container)
         .globeMaterial(globeMaterial)
-        .backgroundImageUrl("https://unpkg.com/three-globe@2.30.0/example/img/night-sky.png")
+        .backgroundColor("rgba(11, 15, 25, 0)")
         .showAtmosphere(true)
         .atmosphereColor("#334155")
         .atmosphereAltitude(0.14)
         .pointOfView({ lat: 20, lng: 110, altitude: getResponsiveGlobeAltitude() });
+
+      // 添加 3D 程序化深空星海
+      const stars = createProceduralStarfield();
+      globe.scene().add(stars);
+      state.starField = stars;
 
       // Slow gentle auto-rotation
       globe.controls().autoRotate = true;
@@ -2644,19 +3150,16 @@
       document.getElementById("btn-toggle-spin").addEventListener("click", () => {
         isSpinning = !isSpinning;
         globe.controls().autoRotate = isSpinning;
-        showToast(isSpinning ? "自转已开启" : "自转已暂停");
+        showToast(isSpinning ? t("toast_spin_on") : t("toast_spin_off"));
       });
 
       document.getElementById("btn-focus-sun").addEventListener("click", () => {
         globe.pointOfView({ lat: state.sunPosition.lat, lng: state.sunPosition.lng, altitude: Math.max(1.8, getResponsiveGlobeAltitude() - 0.4) }, 1200);
-        showToast(`已对准太阳直射点: ${state.sunPosition.lat}°, ${state.sunPosition.lng}°`);
+        showToast(t("toast_sun_focus", { lat: state.sunPosition.lat, lng: state.sunPosition.lng }));
       });
 
       document.getElementById("btn-reset-view").addEventListener("click", () => {
-        globe.pointOfView({ lat: 20, lng: 0, altitude: getResponsiveGlobeAltitude() }, 1000);
-        state.filterCountry = "ALL";
-        updateActiveCountryUI();
-        loadEchoStream();
+        flyToCountry("ALL", { reloadStream: true });
       });
 
       state.globe = globe;
@@ -2748,8 +3251,10 @@
       );
       group.add(hitMesh);
 
-      // 呼吸动画元数据：每个发光点具有独立的正弦呼吸相位和周期
+      // 呼吸动画元数据：每个发光点具有独立的正弦呼吸相位、昼夜状态与周期
       group.userData = {
+        code: d.code,
+        isDay: d.diurnal ? d.diurnal.isDay : true,
         baseRadius: baseRadius,
         coreRadius: coreRadius,
         baseOpacity: baseOpacity,
@@ -2765,14 +3270,26 @@
       return group;
     }
 
-    // 呼吸动画渲染循环：正弦波缩放与透明度缓慢波动
+    // 呼吸动画渲染循环：正弦波缩放、昼夜联动明暗及 3D 星空缓慢旋转
     function animateGlowParticles(timestamp) {
       const time = (timestamp || performance.now()) * 0.001;
+      if (state.starField) {
+        state.starField.rotation.y = time * 0.006;
+        state.starField.rotation.x = Math.sin(time * 0.003) * 0.04;
+      }
       if (state.glowObjects && state.glowObjects.length > 0) {
         for (let i = 0; i < state.glowObjects.length; i++) {
           const group = state.glowObjects[i];
           if (!group || !group.userData) continue;
-          const { baseRadius, coreRadius, baseOpacity, haloSprite, coreSprite, phase, speed } = group.userData;
+          const { code, isDay, baseRadius, coreRadius, baseOpacity, haloSprite, coreSprite, phase, speed } = group.userData;
+
+          // 昼夜筛选时联动高亮对应时区的光点，非目标时区柔和压暗
+          let dnFactor = 1.0;
+          if (state.filterDayNight === "day") {
+            dnFactor = (code !== "UN" && isDay) ? 1.0 : 0.16;
+          } else if (state.filterDayNight === "night") {
+            dnFactor = (code !== "UN" && !isDay) ? 1.0 : 0.16;
+          }
 
           // 极慢正弦波：Sin(time * speed + phase)
           const wave = Math.sin(time * speed + phase);
@@ -2782,8 +3299,9 @@
           if (haloSprite) {
             haloSprite.scale.set(haloScale, haloScale, 1.0);
             if (haloSprite.material) {
-              // 透明度正弦微调，保持在 0.60 - 0.80 之间
-              haloSprite.material.opacity = Math.max(0.55, Math.min(0.80, baseOpacity + wave * 0.08));
+              // 透明度正弦微调，保持在 0.60 - 0.80 之间（叠加昼夜明暗权重）
+              const rawOp = Math.max(0.55, Math.min(0.80, baseOpacity + wave * 0.08));
+              haloSprite.material.opacity = rawOp * dnFactor;
             }
           }
 
@@ -2791,6 +3309,9 @@
           const coreScale = coreRadius * (1.0 + wave * 0.08);
           if (coreSprite) {
             coreSprite.scale.set(coreScale, coreScale, 1.0);
+            if (coreSprite.material) {
+              coreSprite.material.opacity = baseOpacity * dnFactor;
+            }
           }
         }
       }
@@ -2840,7 +3361,7 @@
 
         objectsData.push({
           code: cCode,
-          name: coord.name,
+          name: getCountryDisplayName(cCode),
           lat: coord.lat,
           lng: coord.lng,
           total: total,
@@ -2861,21 +3382,17 @@
         .objectThreeObject(createGlowObject)
         .objectLabel(d => `
           <div style="background: rgba(15,23,42,0.94); border: 1px solid rgba(255,255,255,0.12); backdrop-filter: blur(16px); padding: 9px 13px; border-radius: 10px; font-size: 12px; color: #F8FAFC; box-shadow: 0 8px 24px rgba(0,0,0,0.5);">
-            <strong style="color: #F8FAFC; font-size: 13px;">${d.name} (${d.code})</strong><br/>
+            <strong style="color: #F8FAFC; font-size: 13px;">${escapeHTML(d.name)} (${escapeHTML(d.code)})</strong><br/>
             <span style="color: ${d.color}; display: inline-flex; align-items: center; gap: 4px; margin: 2px 0;">
               <span style="width: 6px; height: 6px; border-radius: 50%; background: ${d.color}; display: inline-block;"></span>
-              ${t('emotion_' + d.dominantEmotion) || d.dominantEmotion}
+              ${escapeHTML(t('emotion_' + d.dominantEmotion) || d.dominantEmotion)}
             </span><br/>
             <span style="color: #94A3B8;">${d.diurnal.isDay ? t('globe_tooltip_status_day') : t('globe_tooltip_status_night')} · ${d.diurnal.localTimeStr}</span><br/>
             <span style="color: #7DD3FC;">${t('globe_tooltip_echoes')}: ${d.total} (${t('globe_tooltip_voices')}: ${d.voices})</span>
           </div>
         `)
         .onObjectClick(d => {
-          state.globe.pointOfView({ lat: d.lat, lng: d.lng, altitude: 1.6 }, 1000);
-          state.filterCountry = d.code;
-          updateActiveCountryUI();
-          renderPosts(state.cachedPosts);
-          showToast(`→ ${d.name}`);
+          flyToCountry(d.code, { reloadStream: true });
         });
     }
 
@@ -2886,10 +3403,10 @@
         label.textContent = t("stream_global");
         btnClear.style.display = "none";
       } else {
-        const info = COUNTRY_COORDINATES[state.filterCountry] || { name: state.filterCountry };
+        const displayName = getCountryDisplayName(state.filterCountry);
         const diurnal = state.countryDayNightMap[state.filterCountry];
-        const statusText = diurnal ? (diurnal.isDay ? t("day_status_tag") : t("night_status_tag")) : "";
-        label.textContent = `${info.name} · ${statusText}`;
+        const statusText = (state.filterCountry !== "UN" && diurnal) ? ` · ${diurnal.isDay ? t("day_status_tag") : t("night_status_tag")}` : "";
+        label.textContent = `${displayName}${statusText}`;
         btnClear.style.display = "inline-block";
       }
     }
@@ -2930,10 +3447,22 @@
     async function startRecording() {
       try {
         const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        let options = { mimeType: "audio/webm" };
-        if (!MediaRecorder.isTypeSupported("audio/webm")) {
-          options = MediaRecorder.isTypeSupported("audio/mp4") ? { mimeType: "audio/mp4" } : {};
+        let options = {};
+        let recExt = "webm";
+        if (MediaRecorder.isTypeSupported("audio/webm;codecs=opus")) {
+          options = { mimeType: "audio/webm;codecs=opus" };
+          recExt = "webm";
+        } else if (MediaRecorder.isTypeSupported("audio/webm")) {
+          options = { mimeType: "audio/webm" };
+          recExt = "webm";
+        } else if (MediaRecorder.isTypeSupported("audio/mp4")) {
+          options = { mimeType: "audio/mp4" };
+          recExt = "mp4";
+        } else if (MediaRecorder.isTypeSupported("audio/ogg")) {
+          options = { mimeType: "audio/ogg" };
+          recExt = "ogg";
         }
+        state.recordingExt = recExt;
 
         const mediaRecorder = new MediaRecorder(stream, options);
         let audioChunks = [];
@@ -2956,9 +3485,17 @@
         };
 
         mediaRecorder.onstop = () => {
-          const blob = new Blob(audioChunks, { type: mediaRecorder.mimeType || "audio/webm" });
+          const detectedMime = mediaRecorder.mimeType || options.mimeType || "audio/webm";
+          if (detectedMime.includes("mp4")) state.recordingExt = "mp4";
+          else if (detectedMime.includes("ogg")) state.recordingExt = "ogg";
+
+          const blob = new Blob(audioChunks, { type: detectedMime });
           state.recordingBlob = blob;
-          localAudioPreview.src = URL.createObjectURL(blob);
+          if (state.recordingPreviewUrl) {
+            URL.revokeObjectURL(state.recordingPreviewUrl);
+          }
+          state.recordingPreviewUrl = URL.createObjectURL(blob);
+          localAudioPreview.src = state.recordingPreviewUrl;
           localAudioPreview.style.display = "block";
           btnRerecord.style.display = "flex";
           stream.getTracks().forEach(track => track.stop());
@@ -2990,12 +3527,11 @@
 
           if (state.recordingDuration >= 60) {
             stopRecording();
-            showToast("已达最长 60 秒录制限额");
           }
         }, 1000);
 
       } catch (err) {
-        showToast("无法访问麦克风，请检查浏览器权限");
+        showToast(t("toast_mic_error"));
       }
     }
 
@@ -3018,6 +3554,10 @@
       stopRecording();
       state.recordingBlob = null;
       state.recordingDuration = 0;
+      if (state.recordingPreviewUrl) {
+        URL.revokeObjectURL(state.recordingPreviewUrl);
+        state.recordingPreviewUrl = null;
+      }
       localAudioPreview.style.display = "none";
       localAudioPreview.src = "";
       btnRerecord.style.display = "none";
@@ -3133,8 +3673,7 @@
       const emotionData = EMOTION_MAP[state.selectedEmotion] || EMOTION_MAP["calm"];
       const emotionLabel = t("emotion_" + state.selectedEmotion);
       const hideCountry = document.getElementById("hide-country-checkbox").checked;
-      const countryInfo = COUNTRY_COORDINATES[state.visitorCountry] || { name: state.visitorCountry };
-      const locationText = hideCountry ? t("deep_space_island") : countryInfo.name;
+      const locationText = hideCountry ? t("deep_space_island") : getCountryDisplayName(state.visitorCountry);
 
       let previewSnippet = "";
       if (isVoice) {
@@ -3183,17 +3722,18 @@
 
       if (state.composerType === "voice") {
         if (!state.recordingBlob) {
-          showToast("请先录制一段声音");
+          showToast(t("toast_need_voice"));
           updateComposerStep(2);
           return;
         }
-        formData.append("file", state.recordingBlob, `voice_${Date.now()}.webm`);
+        const ext = state.recordingExt || "webm";
+        formData.append("file", state.recordingBlob, `voice_${Date.now()}.${ext}`);
         formData.append("duration", state.recordingDuration);
         formData.append("content", document.getElementById("voice-caption-input").value.trim());
       } else {
         const textVal = textInput.value.trim();
         if (!textVal) {
-          showToast("请输入文字信笺内容");
+          showToast(t("toast_need_text"));
           updateComposerStep(2);
           return;
         }
@@ -3210,24 +3750,30 @@
         });
         const result = await res.json();
         if (result.success) {
-          showToast("回声已送达世界");
+          showToast(t("toast_sent"));
           textInput.value = "";
           textCharCount.textContent = "0";
           document.getElementById("voice-caption-input").value = "";
           state.recordingBlob = null;
           state.recordingDuration = 0;
+          if (state.recordingPreviewUrl) {
+            URL.revokeObjectURL(state.recordingPreviewUrl);
+            state.recordingPreviewUrl = null;
+          }
           localAudioPreview.style.display = "none";
+          localAudioPreview.src = "";
           recordTimer.textContent = "00:00";
           btnRerecord.style.display = "none";
           recordBtnText.textContent = t("btn_start_rec");
 
           composerOverlay.classList.remove("active");
-          loadEchoStream();
+          state.offset = 0;
+          loadEchoStream(false);
         } else {
-          showToast(result.error || "发送失败");
+          showToast(result.error || "Failed");
         }
       } catch (err) {
-        showToast("网络请求异常");
+        showToast("Network error");
       } finally {
         btnSubmit.disabled = false;
         btnSubmit.innerHTML = `
@@ -3237,36 +3783,65 @@
       }
     });
 
-    // ================= 5. 加载回声流与情绪天气 =================
-    async function loadEchoStream() {
+    // ================= 5. 加载回声流与情绪天气（支持分页 Load More 与点赞持久态） =================
+    async function loadEchoStream(append = false) {
       const container = document.getElementById("echo-stream-container");
+      const loadMoreWrap = document.getElementById("load-more-wrap");
+      const loadMoreBtn = document.getElementById("btn-load-more");
+
+      if (!append) {
+        state.offset = 0;
+      } else {
+        if (state.isLoadingMore) return;
+        state.isLoadingMore = true;
+        if (loadMoreBtn) {
+          loadMoreBtn.disabled = true;
+          loadMoreBtn.textContent = t("loading_more");
+        }
+      }
 
       const params = new URLSearchParams();
       if (state.filterCountry !== "ALL") params.append("country", state.filterCountry);
       if (state.filterType !== "all") params.append("type", state.filterType);
       if (state.filterEmotion !== "all") params.append("emotion", state.filterEmotion);
+      if (state.userId) params.append("user_id", state.userId);
       params.append("sort", state.filterSort);
-      params.append("limit", "50");
+      params.append("limit", String(state.limit));
+      params.append("offset", String(state.offset));
 
       try {
         const res = await fetch(`/api/echo?${params.toString()}`);
         const data = await res.json();
 
         if (!data.success) {
-          container.innerHTML = `<div class="stream-empty-prompt">${data.error}</div>`;
+          if (!append) container.innerHTML = `<div class="stream-empty-prompt">${escapeHTML(data.error)}</div>`;
           return;
         }
 
         if (data.visitor_country) {
           state.visitorCountry = data.visitor_country;
           const diurnal = state.countryDayNightMap[data.visitor_country];
-          const sunIcon = diurnal ? (diurnal.isDay ? t("day_status_tag") : t("night_status_tag")) : "";
-          document.getElementById("my-country-badge").textContent = `${data.visitor_country} · ${sunIcon}`;
+          const sunIcon = (data.visitor_country !== "UN" && diurnal) ? ` · ${diurnal.isDay ? t("day_status_tag") : t("night_status_tag")}` : "";
+          document.getElementById("my-country-badge").textContent = `${data.visitor_country}${sunIcon}`;
+        }
+
+        if (Array.isArray(data.liked_post_ids)) {
+          if (!append) state.likedPostIds = new Set(data.liked_post_ids);
+          else data.liked_post_ids.forEach(id => state.likedPostIds.add(id));
         }
 
         state.cachedMoods = data.moods || [];
         state.cachedCountries = data.countries || [];
-        state.cachedPosts = data.posts || [];
+        state.totalCount = data.total_count ?? (data.posts ? data.posts.length : 0);
+
+        if (append && Array.isArray(data.posts)) {
+          const existingIds = new Set(state.cachedPosts.map(p => p.id));
+          data.posts.forEach(p => {
+            if (!existingIds.has(p.id)) state.cachedPosts.push(p);
+          });
+        } else {
+          state.cachedPosts = data.posts || [];
+        }
 
         renderMoodWeather(state.cachedMoods);
 
@@ -3276,16 +3851,27 @@
 
         renderPosts(state.cachedPosts);
 
+        if (loadMoreWrap && loadMoreBtn) {
+          const hasMore = state.cachedPosts.length < state.totalCount;
+          loadMoreWrap.style.display = hasMore ? "flex" : "none";
+          loadMoreBtn.disabled = false;
+          loadMoreBtn.textContent = t("btn_load_more");
+        }
+
       } catch (err) {
-        container.innerHTML = `<div class="stream-empty-prompt">网络连接失败，请稍后重试</div>`;
+        if (!append) container.innerHTML = `<div class="stream-empty-prompt">${t("load_comments_err")}</div>`;
+      } finally {
+        state.isLoadingMore = false;
       }
     }
 
-    // 渲染世界情绪天气面板
+    // 渲染世界情绪天气面板 + 全球情绪光谱条
     function renderMoodWeather(moodList) {
       const container = document.getElementById("mood-container");
+      const spectrumBar = document.getElementById("mood-spectrum-bar");
       const summaryEl = document.getElementById("mood-summary");
       container.innerHTML = "";
+      if (spectrumBar) spectrumBar.innerHTML = "";
 
       let totalCount = 0;
       const moodCounts = {};
@@ -3299,6 +3885,20 @@
       EMOTION_KEYS.forEach(key => {
         const item = EMOTION_MAP[key];
         const count = moodCounts[key] || 0;
+
+        if (spectrumBar && totalCount > 0 && count > 0) {
+          const seg = document.createElement("div");
+          seg.className = "mood-spectrum-seg";
+          seg.style.width = `${(count / totalCount) * 100}%`;
+          seg.style.background = item.color;
+          seg.title = `${t("emotion_" + key)}: ${count}`;
+          seg.addEventListener("click", () => {
+            state.filterEmotion = state.filterEmotion === key ? "all" : key;
+            loadEchoStream(false);
+          });
+          spectrumBar.appendChild(seg);
+        }
+
         const chip = document.createElement("div");
         chip.className = `mood-chip-tag ${state.filterEmotion === key ? "active" : ""}`;
         chip.innerHTML = `
@@ -3313,13 +3913,20 @@
           } else {
             state.filterEmotion = key;
           }
-          loadEchoStream();
+          loadEchoStream(false);
         });
         container.appendChild(chip);
       });
     }
 
-    // 4 & 5. 渲染卡片：情绪边框、悬浮微弱浸染、入场动画、大波形
+    function formatClockSec(secs) {
+      const s = Math.max(0, Math.floor(secs || 0));
+      const m = String(Math.floor(s / 60)).padStart(2, "0");
+      const rem = String(s % 60).padStart(2, "0");
+      return `${m}:${rem}`;
+    }
+
+    // 4 & 5. 渲染卡片：情绪边框、悬浮微弱浸染、入场动画、交互式波形进度、地球双向飞行、分享直达
     function renderPosts(posts) {
       const container = document.getElementById("echo-stream-container");
 
@@ -3328,9 +3935,11 @@
           return false;
         }
         if (state.filterDayNight === "day") {
+          if (post.country_code === "UN") return false;
           const dn = state.countryDayNightMap[post.country_code];
-          return dn ? dn.isDay : true;
+          return dn ? dn.isDay : false;
         } else if (state.filterDayNight === "night") {
+          if (post.country_code === "UN") return false;
           const dn = state.countryDayNightMap[post.country_code];
           return dn ? !dn.isDay : false;
         }
@@ -3349,10 +3958,13 @@
         const emotionData = EMOTION_MAP[post.emotion] || EMOTION_MAP["calm"];
         const emotionLabel = t("emotion_" + post.emotion) || post.emotion;
         const isMyPost = post.user_id === state.userId;
+        const isLiked = state.likedPostIds.has(post.id);
+        const isPlayingThis = state.currentPlayingAudio && state.currentPlayingAudio.postId === post.id;
         const timeAgo = formatTimeAgo(post.created_at);
 
-        card.className = "echo-card-item";
-        card.style.setProperty("--i", index);
+        card.className = `echo-card-item${isPlayingThis && state.radioActive ? " radio-active" : ""}`;
+        card.dataset.postId = post.id;
+        card.style.setProperty("--i", Math.min(index, 12));
         card.style.borderLeftColor = emotionData.color;
 
         // 4. Subtle background tint on hover toward emotion color
@@ -3363,7 +3975,7 @@
           card.style.background = "";
         });
 
-        const countryInfo = COUNTRY_COORDINATES[post.country_code] || { name: post.country_code };
+        const countryDisplayName = getCountryDisplayName(post.country_code);
         const diurnal = state.countryDayNightMap[post.country_code] || { isDay: true, status: "day", localTimeStr: "--:--" };
 
         const solarBadgeHTML = post.country_code !== "UN" ? `
@@ -3377,7 +3989,7 @@
           </span>
         ` : "";
 
-        // 4. Generate 24 varied waveform bars for larger visual display
+        // 4. Generate 24 varied waveform bars for visual display
         const waveBars = Array.from({ length: 24 }, (_, i) => {
           const h = 20 + Math.sin(i * 0.7) * 35 + Math.cos(i * 1.3) * 20 + (i % 3) * 8;
           return `<span class="waveform-visual-bar" style="height: ${Math.max(15, Math.min(88, h))}%;"></span>`;
@@ -3386,14 +3998,16 @@
         let contentHTML = "";
         if (isVoice) {
           contentHTML = `
-            <div class="voice-bar-player" data-url="${post.media_url}">
-              <button class="btn-voice-play" title="播放声音">
-                <svg class="icon icon-sm" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3" fill="currentColor"/></svg>
+            <div class="voice-bar-player ${isPlayingThis ? "playing" : ""}" data-url="${escapeHTML(post.media_url || "")}">
+              <button class="btn-voice-play" title="Play">
+                ${isPlayingThis ?
+                  '<svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" fill="currentColor"/><rect x="14" y="4" width="4" height="16" fill="currentColor"/></svg>' :
+                  '<svg class="icon icon-sm" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3" fill="currentColor"/></svg>'}
               </button>
               <div class="waveform-visual-container">
                 ${waveBars}
               </div>
-              <span class="voice-sec-label">${post.duration || 0}s</span>
+              <span class="voice-sec-label">${formatClockSec(post.duration || 0)}</span>
             </div>
             ${post.content ? `<div class="echo-content-text">${escapeHTML(post.content)}</div>` : ""}
           `;
@@ -3405,7 +4019,7 @@
           <div class="echo-meta-header">
             <div class="echo-author-wrap">
               <div class="echo-author-avatar" style="background: ${generateAvatarGradient(post.nickname)};">
-                ${(post.nickname || "E")[0].toUpperCase()}
+                ${escapeHTML((post.nickname || "E")[0].toUpperCase())}
               </div>
               <div class="echo-author-text">
                 <span class="echo-author-name">${escapeHTML(post.nickname)}</span>
@@ -3413,11 +4027,11 @@
               </div>
             </div>
             <div class="echo-badge-row">
-              <span class="tag-country">${countryInfo.name}</span>
+              <span class="tag-country" data-country="${escapeHTML(post.country_code)}">${escapeHTML(countryDisplayName)}</span>
               ${solarBadgeHTML}
               <span class="tag-emotion" style="background: ${emotionData.bg}; border-color: ${emotionData.border}; color: ${emotionData.color};">
                 <span class="mood-chip-dot" style="background: ${emotionData.color};"></span>
-                ${emotionLabel}
+                ${escapeHTML(emotionLabel)}
               </span>
             </div>
           </div>
@@ -3426,13 +4040,17 @@
 
           <div class="echo-card-footer-row">
             <div class="echo-actions-left">
-              <button class="action-btn-link btn-like" data-id="${post.id}">
+              <button class="action-btn-link btn-like ${isLiked ? "liked" : ""}" data-id="${post.id}">
                 <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
                 <span class="like-counter">${post.likes_count || 0}</span>
               </button>
               <button class="action-btn-link btn-comment" data-id="${post.id}">
                 <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
                 <span>${post.comments_count || 0}</span>
+              </button>
+              <button class="action-btn-link btn-share" data-id="${post.id}">
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg>
+                <span>${t("btn_share")}</span>
               </button>
               <button class="action-btn-link btn-report" data-id="${post.id}">
                 <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/></svg>
@@ -3450,10 +4068,35 @@
           </div>
         `;
 
+        const countryBadge = card.querySelector(".tag-country");
+        if (countryBadge) {
+          countryBadge.addEventListener("click", (e) => {
+            e.stopPropagation();
+            flyToCountry(post.country_code, { reloadStream: true, scrollToTop: true });
+          });
+        }
+
         if (isVoice && post.media_url) {
           const playBtn = card.querySelector(".btn-voice-play");
           const playerBar = card.querySelector(".voice-bar-player");
-          playerBar.addEventListener("click", () => handlePlayAudio(post.media_url, playBtn, playerBar));
+          const waveContainer = card.querySelector(".waveform-visual-container");
+          playBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            handlePlayAudio(post, playBtn, playerBar);
+          });
+          waveContainer.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const rect = waveContainer.getBoundingClientRect();
+            const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / Math.max(rect.width, 1)));
+            if (state.currentPlayingAudio && state.currentPlayingAudio.postId === post.id) {
+              const audioEl = state.currentPlayingAudio.audio;
+              if (audioEl.duration && isFinite(audioEl.duration)) {
+                audioEl.currentTime = ratio * audioEl.duration;
+              }
+            } else {
+              handlePlayAudio(post, playBtn, playerBar, ratio);
+            }
+          });
         }
 
         const likeBtn = card.querySelector(".btn-like");
@@ -3461,6 +4104,9 @@
 
         const commentBtn = card.querySelector(".btn-comment");
         commentBtn.addEventListener("click", () => openCommentModal(post));
+
+        const shareBtn = card.querySelector(".btn-share");
+        shareBtn.addEventListener("click", () => handleSharePost(post.id));
 
         const reportBtn = card.querySelector(".btn-report");
         reportBtn.addEventListener("click", () => openReportModal(post.id));
@@ -3474,37 +4120,274 @@
       });
     }
 
-    // ================= 声音播放控制 =================
-    function handlePlayAudio(url, btn, bar) {
+    // ================= 声音播放控制（支持波形 Seek 跳转 + 电台联动 + 白噪音避让） =================
+    function updateWaveformProgress(bar, ratio) {
+      if (!bar) return;
+      const bars = bar.querySelectorAll(".waveform-visual-bar");
+      const activeCount = Math.round(ratio * bars.length);
+      bars.forEach((b, idx) => {
+        b.classList.toggle("played", idx < activeCount);
+      });
+    }
+
+    function handlePlayAudio(post, btn, bar, seekRatio = null, fromRadio = false) {
+      const url = typeof post === "string" ? post : post.media_url;
+      const postId = typeof post === "string" ? null : post.id;
+
+      if (!fromRadio && state.radioActive) {
+        stopNightRadio(false);
+      }
+
       if (state.currentPlayingAudio) {
-        state.currentPlayingAudio.audio.pause();
-        state.currentPlayingAudio.btn.innerHTML = `<svg class="icon icon-sm" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3" fill="currentColor"/></svg>`;
-        state.currentPlayingAudio.bar.classList.remove("playing");
-        if (state.currentPlayingAudio.url === url) {
+        const prev = state.currentPlayingAudio;
+        prev.audio.pause();
+        if (prev.btn) prev.btn.innerHTML = `<svg class="icon icon-sm" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3" fill="currentColor"/></svg>`;
+        if (prev.bar) {
+          prev.bar.classList.remove("playing");
+          updateWaveformProgress(prev.bar, 0);
+        }
+        if (prev.postId === postId && seekRatio === null && !fromRadio) {
           state.currentPlayingAudio = null;
+          duckAmbientAudio(false);
           return;
         }
       }
 
       const audio = new Audio(url);
-      btn.innerHTML = `<svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" fill="currentColor"/><rect x="14" y="4" width="4" height="16" fill="currentColor"/></svg>`;
-      bar.classList.add("playing");
-      state.currentPlayingAudio = { audio, btn, bar, url };
+      if (btn) btn.innerHTML = `<svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" fill="currentColor"/><rect x="14" y="4" width="4" height="16" fill="currentColor"/></svg>`;
+      if (bar) bar.classList.add("playing");
+      const timeLabel = bar ? bar.querySelector(".voice-sec-label") : null;
+      const fallbackDur = (post && post.duration) || 0;
+
+      state.currentPlayingAudio = { postId, audio, btn, bar, url };
+      duckAmbientAudio(true);
+
+      audio.onloadedmetadata = () => {
+        if (seekRatio !== null && audio.duration && isFinite(audio.duration)) {
+          audio.currentTime = seekRatio * audio.duration;
+        }
+      };
+
+      audio.ontimeupdate = () => {
+        const total = (audio.duration && isFinite(audio.duration)) ? audio.duration : fallbackDur;
+        if (total > 0) {
+          const ratio = Math.min(1, audio.currentTime / total);
+          updateWaveformProgress(bar, ratio);
+          if (timeLabel) {
+            timeLabel.textContent = `${formatClockSec(audio.currentTime)} / ${formatClockSec(total)}`;
+          }
+        }
+      };
 
       audio.play().catch(() => {
-        showToast("音频加载失败");
-        btn.innerHTML = `<svg class="icon icon-sm" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3" fill="currentColor"/></svg>`;
-        bar.classList.remove("playing");
+        showToast(t("toast_audio_error"));
+        if (btn) btn.innerHTML = `<svg class="icon icon-sm" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3" fill="currentColor"/></svg>`;
+        if (bar) bar.classList.remove("playing");
+        duckAmbientAudio(false);
+        if (state.radioActive) {
+          setTimeout(() => playNextRadioEcho(), 800);
+        }
       });
 
       audio.onended = () => {
-        btn.innerHTML = `<svg class="icon icon-sm" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3" fill="currentColor"/></svg>`;
-        bar.classList.remove("playing");
+        if (btn) btn.innerHTML = `<svg class="icon icon-sm" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3" fill="currentColor"/></svg>`;
+        if (bar) {
+          bar.classList.remove("playing");
+          updateWaveformProgress(bar, 0);
+        }
+        if (timeLabel) timeLabel.textContent = formatClockSec(fallbackDur);
         state.currentPlayingAudio = null;
+        duckAmbientAudio(false);
+        if (state.radioActive) {
+          playNextRadioEcho();
+        }
       };
     }
 
-    // ================= 点赞与删除 =================
+    // ================= 深夜电台自动连播模式 (Night Radio) =================
+    const btnNightRadio = document.getElementById("btn-night-radio");
+    const radioMiniDock = document.getElementById("radio-mini-dock");
+    const radioDockText = document.getElementById("radio-dock-text");
+
+    async function toggleNightRadio() {
+      if (state.radioActive) {
+        stopNightRadio(true);
+        return;
+      }
+
+      let voiceQueue = state.cachedPosts.filter(p => p.content_type === "voice" && p.media_url);
+      if (voiceQueue.length === 0) {
+        try {
+          const res = await fetch("/api/echo?type=voice&sort=random&limit=20");
+          const d = await res.json();
+          if (d.success && Array.isArray(d.posts)) {
+            voiceQueue = d.posts.filter(p => p.content_type === "voice" && p.media_url);
+          }
+        } catch (_) {}
+      }
+
+      if (voiceQueue.length === 0) {
+        showToast(t("radio_no_voice"));
+        return;
+      }
+
+      state.radioActive = true;
+      state.radioQueue = voiceQueue;
+      state.radioIndex = -1;
+      btnNightRadio.classList.add("active");
+      radioMiniDock.classList.add("active");
+      playNextRadioEcho();
+    }
+
+    function playNextRadioEcho() {
+      if (!state.radioActive || state.radioQueue.length === 0) return;
+      state.radioIndex = (state.radioIndex + 1) % state.radioQueue.length;
+      const post = state.radioQueue[state.radioIndex];
+
+      // 飞往说话者国家并点亮脉冲光环
+      if (state.globe && post.country_code && post.country_code !== "UN") {
+        const coord = COUNTRY_COORDINATES[post.country_code];
+        if (coord) {
+          const emColor = (EMOTION_MAP[post.emotion] || EMOTION_MAP.calm).color;
+          state.globe.pointOfView({ lat: coord.lat, lng: coord.lng, altitude: 1.75 }, 1400);
+          highlightGlobeCoordinate(coord.lat, coord.lng, emColor);
+        }
+      }
+
+      radioDockText.textContent = t("radio_listening", {
+        nick: post.nickname || t("user_default"),
+        country: getCountryDisplayName(post.country_code)
+      });
+
+      document.querySelectorAll(".echo-card-item.radio-active").forEach(c => c.classList.remove("radio-active"));
+      const card = document.querySelector(`.echo-card-item[data-post-id="${post.id}"]`);
+      if (card) {
+        card.classList.add("radio-active");
+        const playBtn = card.querySelector(".btn-voice-play");
+        const playerBar = card.querySelector(".voice-bar-player");
+        handlePlayAudio(post, playBtn, playerBar, null, true);
+      } else {
+        handlePlayAudio(post, null, null, null, true);
+      }
+    }
+
+    function stopNightRadio(stopAudio = true) {
+      state.radioActive = false;
+      btnNightRadio.classList.remove("active");
+      radioMiniDock.classList.remove("active");
+      document.querySelectorAll(".echo-card-item.radio-active").forEach(c => c.classList.remove("radio-active"));
+      if (stopAudio && state.currentPlayingAudio) {
+        const prev = state.currentPlayingAudio;
+        prev.audio.pause();
+        if (prev.btn) prev.btn.innerHTML = `<svg class="icon icon-sm" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3" fill="currentColor"/></svg>`;
+        if (prev.bar) prev.bar.classList.remove("playing");
+        state.currentPlayingAudio = null;
+        duckAmbientAudio(false);
+      }
+    }
+
+    btnNightRadio.addEventListener("click", toggleNightRadio);
+    document.getElementById("btn-radio-next").addEventListener("click", playNextRadioEcho);
+    document.getElementById("btn-radio-stop").addEventListener("click", () => stopNightRadio(true));
+
+    // ================= 纯前端 Web Audio 环境白噪音 (雨夜 / 深空) =================
+    const btnAmbient = document.getElementById("btn-ambient-audio");
+    const ambientLabel = document.getElementById("ambient-audio-label");
+
+    function updateAmbientButtonUI() {
+      if (!btnAmbient || !ambientLabel) return;
+      if (state.ambientMode === "off") {
+        btnAmbient.classList.remove("active");
+        ambientLabel.textContent = t("ambient_off");
+      } else if (state.ambientMode === "rain") {
+        btnAmbient.classList.add("active");
+        ambientLabel.textContent = t("ambient_rain");
+      } else {
+        btnAmbient.classList.add("active");
+        ambientLabel.textContent = t("ambient_space");
+      }
+    }
+
+    function stopAmbientAudio() {
+      state.ambientNodes.forEach(n => { try { n.stop(); n.disconnect(); } catch (_) {} });
+      state.ambientNodes = [];
+      if (state.ambientCtx) {
+        try { state.ambientCtx.close(); } catch (_) {}
+        state.ambientCtx = null;
+      }
+      state.ambientGain = null;
+    }
+
+    function startAmbientAudio(mode) {
+      stopAmbientAudio();
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      const ctx = new Ctx();
+      const bufferSize = ctx.sampleRate * 3;
+      const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+
+      let lastOut = 0.0;
+      for (let i = 0; i < bufferSize; i++) {
+        const white = Math.random() * 2 - 1;
+        if (mode === "rain") {
+          data[i] = (lastOut + 0.06 * white) / 1.06;
+        } else {
+          data[i] = (lastOut + 0.02 * white) / 1.02;
+        }
+        lastOut = data[i];
+        data[i] *= mode === "rain" ? 1.8 : 2.8;
+      }
+
+      const noiseSource = ctx.createBufferSource();
+      noiseSource.buffer = buffer;
+      noiseSource.loop = true;
+
+      const filter = ctx.createBiquadFilter();
+      filter.type = mode === "rain" ? "bandpass" : "lowpass";
+      filter.frequency.value = mode === "rain" ? 1100 : 180;
+      filter.Q.value = mode === "rain" ? 0.65 : 1.0;
+
+      const masterGain = ctx.createGain();
+      const targetVol = state.currentPlayingAudio ? 0.015 : 0.045;
+      masterGain.gain.setValueAtTime(targetVol, ctx.currentTime);
+
+      noiseSource.connect(filter);
+      filter.connect(masterGain);
+      masterGain.connect(ctx.destination);
+      noiseSource.start();
+
+      state.ambientCtx = ctx;
+      state.ambientGain = masterGain;
+      state.ambientNodes = [noiseSource];
+    }
+
+    function duckAmbientAudio(isDucking) {
+      if (!state.ambientCtx || !state.ambientGain) return;
+      const target = isDucking ? 0.012 : 0.045;
+      state.ambientGain.gain.setTargetAtTime(target, state.ambientCtx.currentTime, 0.25);
+    }
+
+    btnAmbient.addEventListener("click", () => {
+      if (state.ambientMode === "off") state.ambientMode = "rain";
+      else if (state.ambientMode === "rain") state.ambientMode = "space";
+      else state.ambientMode = "off";
+
+      if (state.ambientMode === "off") stopAmbientAudio();
+      else startAmbientAudio(state.ambientMode);
+      updateAmbientButtonUI();
+    });
+
+    // ================= 分享、点赞与删除 =================
+    function handleSharePost(postId) {
+      const shareUrl = `${window.location.origin}${window.location.pathname}?post=${postId}`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(shareUrl).then(() => showToast(t("share_copied")));
+      } else {
+        showToast(shareUrl);
+      }
+    }
+
     async function handleLikePost(postId, btn) {
       try {
         const res = await fetch("/api/echo", {
@@ -3521,18 +4404,20 @@
         if (d.success) {
           btn.querySelector(".like-counter").textContent = d.likes_count;
           if (d.liked) {
+            state.likedPostIds.add(postId);
             btn.classList.add("liked");
           } else {
+            state.likedPostIds.delete(postId);
             btn.classList.remove("liked");
           }
         }
       } catch (err) {
-        showToast("点赞失败");
+        showToast("Failed");
       }
     }
 
     async function handleDeletePost(postId) {
-      if (!confirm("确定要永久销毁这条回声吗？若包含声音，将同步彻底清除。")) return;
+      if (!confirm(t("confirm_delete"))) return;
 
       try {
         const res = await fetch(`/api/echo?id=${postId}`, {
@@ -3544,25 +4429,33 @@
         });
         const d = await res.json();
         if (d.success) {
-          showToast("回声已销毁");
-          loadEchoStream();
+          showToast(t("toast_deleted"));
+          state.offset = 0;
+          loadEchoStream(false);
         } else {
-          showToast(d.error || "删除失败");
+          showToast(d.error || "Failed");
         }
       } catch (err) {
-        showToast("网络请求异常");
+        showToast("Network error");
       }
     }
 
-    // ================= 评论回复弹窗 =================
+    // ================= 评论回复弹窗（支持内嵌语音试听 + Ctrl/Cmd+Enter 快捷回复） =================
     const commentModal = document.getElementById("comment-modal");
     const commentInput = document.getElementById("comment-input");
     const btnSubmitComment = document.getElementById("btn-submit-comment");
 
     function openCommentModal(post) {
       state.commentingPostId = post.id;
-      document.getElementById("comment-original-quote").textContent =
-        `"${(post.content || '声音回声').slice(0, 80)}..." — ${post.nickname}`;
+      const quoteEl = document.getElementById("comment-original-quote");
+      const snippet = post.content ? `"${escapeHTML(post.content.slice(0, 120))}${post.content.length > 120 ? "..." : ""}"` : escapeHTML(t("legend_voice"));
+      const audioHTML = (post.content_type === "voice" && post.media_url)
+        ? `<audio controls src="${escapeHTML(post.media_url)}" style="width:100%; height:34px; margin-top:0.55rem; filter:invert(0.88) hue-rotate(180deg); opacity:0.85;"></audio>`
+        : "";
+      quoteEl.innerHTML = `
+        <div>${snippet} — <strong style="color:var(--text-main);">${escapeHTML(post.nickname)}</strong> (${escapeHTML(getCountryDisplayName(post.country_code))})</div>
+        ${audioHTML}
+      `;
       commentInput.value = "";
       commentModal.classList.add("active");
       loadComments(post.id);
@@ -3570,11 +4463,13 @@
 
     document.getElementById("btn-close-comments").addEventListener("click", () => {
       commentModal.classList.remove("active");
+      const innerAudio = document.querySelector("#comment-original-quote audio");
+      if (innerAudio) innerAudio.pause();
     });
 
     async function loadComments(postId) {
       const container = document.getElementById("modal-comments-container");
-      container.innerHTML = `<div style="text-align: center; color: var(--text-dim); font-size: 0.78rem; padding: 1rem;">接收回复中...</div>`;
+      container.innerHTML = `<div style="text-align: center; color: var(--text-dim); font-size: 0.78rem; padding: 1rem;">${t("loading_comments")}</div>`;
       try {
         const res = await fetch(`/api/echo?post_id=${postId}`);
         const d = await res.json();
@@ -3582,7 +4477,7 @@
           container.innerHTML = d.comments.map(c => `
             <div class="comment-bubble">
               <div class="comment-meta-row">
-                <span style="color: var(--text-muted); font-weight: 500;">${escapeHTML(c.nickname)} (${c.country_code})</span>
+                <span style="color: var(--text-muted); font-weight: 500;">${escapeHTML(c.nickname)} (${escapeHTML(getCountryDisplayName(c.country_code))})</span>
                 <span>${formatTimeAgo(c.created_at)}</span>
               </div>
               <div style="color: #E2E8F0;">${escapeHTML(c.content)}</div>
@@ -3592,11 +4487,11 @@
           container.innerHTML = `<div style="text-align: center; color: var(--text-dim); font-size: 0.78rem; padding: 1rem;">${t("no_comments")}</div>`;
         }
       } catch (e) {
-        container.innerHTML = `<div style="text-align: center; color: var(--accent-danger); font-size: 0.78rem; padding: 1rem;">加载回复失败</div>`;
+        container.innerHTML = `<div style="text-align: center; color: var(--accent-danger); font-size: 0.78rem; padding: 1rem;">${t("load_comments_err")}</div>`;
       }
     }
 
-    btnSubmitComment.addEventListener("click", async () => {
+    async function submitCommentHandler() {
       const content = commentInput.value.trim();
       if (!content) return;
       btnSubmitComment.disabled = true;
@@ -3617,16 +4512,23 @@
         const d = await res.json();
         if (d.success) {
           commentInput.value = "";
-          showToast("回复已送达");
+          showToast(t("toast_reply_sent"));
           loadComments(state.commentingPostId);
-          loadEchoStream();
+          loadEchoStream(false);
         } else {
-          showToast(d.error || "回复失败");
+          showToast(d.error || "Failed");
         }
       } catch (err) {
-        showToast("回复网络故障");
+        showToast("Network error");
       } finally {
         btnSubmitComment.disabled = false;
+      }
+    }
+
+    btnSubmitComment.addEventListener("click", submitCommentHandler);
+    commentInput.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+        submitCommentHandler();
       }
     });
 
@@ -3661,27 +4563,50 @@
         });
         const d = await res.json();
         if (d.success) {
-          showToast("已收到举报，系统将进行核验");
+          showToast(t("toast_report_sent"));
           reportModal.classList.remove("active");
         } else {
-          showToast(d.error || "举报失败");
+          showToast(d.error || "Failed");
         }
       } catch (e) {
-        showToast("提交失败");
+        showToast("Network error");
       }
     });
 
-    // ================= 匿名身份管理弹窗 =================
+    // ================= 匿名身份管理弹窗（支持 UTF-8 昵称恢复码编解码） =================
+    function utf8ToBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = "";
+      bytes.forEach(b => { bin += String.fromCharCode(b); });
+      return btoa(bin);
+    }
+
+    function base64ToUtf8(b64) {
+      const bin = atob(b64);
+      const bytes = Uint8Array.from(bin, ch => ch.charCodeAt(0));
+      return new TextDecoder().decode(bytes);
+    }
+
     const identityModal = document.getElementById("identity-modal");
     document.getElementById("identity-btn").addEventListener("click", () => {
       document.getElementById("input-nickname").value = state.nickname;
       const exportObj = { id: state.userId, token: state.token, nickname: state.nickname };
-      document.getElementById("identity-export-text").value = btoa(JSON.stringify(exportObj));
+      document.getElementById("identity-export-text").value = utf8ToBase64(JSON.stringify(exportObj));
       identityModal.classList.add("active");
     });
 
     document.getElementById("btn-close-identity").addEventListener("click", () => {
       identityModal.classList.remove("active");
+    });
+
+    [identityModal, commentModal, reportModal].forEach(modal => {
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) {
+          modal.classList.remove("active");
+          const innerAudio = document.querySelector("#comment-original-quote audio");
+          if (innerAudio) innerAudio.pause();
+        }
+      });
     });
 
     document.getElementById("btn-save-nickname").addEventListener("click", () => {
@@ -3692,7 +4617,7 @@
     document.getElementById("btn-copy-identity").addEventListener("click", () => {
       const text = document.getElementById("identity-export-text").value;
       navigator.clipboard.writeText(text).then(() => {
-        showToast("身份恢复码已复制");
+        showToast(t("toast_code_copied"));
       });
     });
 
@@ -3700,18 +4625,24 @@
       const text = document.getElementById("identity-import-text").value.trim();
       if (!text) return;
       try {
-        const parsed = JSON.parse(atob(text));
+        let jsonStr = "";
+        try {
+          jsonStr = base64ToUtf8(text);
+        } catch (_) {
+          jsonStr = atob(text);
+        }
+        const parsed = JSON.parse(jsonStr);
         if (parsed.id && parsed.token) {
           localStorage.setItem("we_user_id", parsed.id);
           localStorage.setItem("we_token", parsed.token);
           localStorage.setItem("we_nickname", parsed.nickname || t("user_default"));
-          showToast("身份已恢复，正在载入...");
+          showToast(t("toast_identity_restored"));
           setTimeout(() => location.reload(), 1000);
         } else {
-          showToast("凭据格式不正确");
+          showToast(t("toast_identity_invalid"));
         }
       } catch (err) {
-        showToast("恢复码解析失败");
+        showToast(t("toast_code_parse_err"));
       }
     });
 
@@ -3721,7 +4652,7 @@
         document.querySelectorAll(".filter-pill-btn[data-type]").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
         state.filterType = btn.dataset.type;
-        loadEchoStream();
+        loadEchoStream(false);
       });
     });
 
@@ -3730,7 +4661,7 @@
         document.querySelectorAll(".filter-pill-btn[data-sort]").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
         state.filterSort = btn.dataset.sort;
-        loadEchoStream();
+        loadEchoStream(false);
       });
     });
 
@@ -3763,18 +4694,41 @@
     });
 
     document.getElementById("btn-clear-country").addEventListener("click", () => {
-      state.filterCountry = "ALL";
-      updateActiveCountryUI();
-      if (state.globe) state.globe.pointOfView({ lat: 20, lng: 0, altitude: 2.4 }, 1000);
-      renderPosts(state.cachedPosts);
+      flyToCountry("ALL", { reloadStream: true });
     });
 
     document.getElementById("btn-refresh-stream").addEventListener("click", () => {
       refreshDiurnalStatus();
       updateSunDirectionShader();
-      loadEchoStream();
-      showToast("已刷新");
+      loadEchoStream(false);
+      showToast(t("toast_refreshed"));
     });
+
+    document.getElementById("btn-load-more").addEventListener("click", () => {
+      state.offset += state.limit;
+      loadEchoStream(true);
+    });
+
+    // 支持直达分享链接 ?post=ID 自动飞往该国并弹出详情
+    async function checkDeepLinkPost() {
+      const postId = new URLSearchParams(window.location.search).get("post");
+      if (!postId) return;
+      try {
+        const res = await fetch(`/api/echo?post_id=${encodeURIComponent(postId)}&user_id=${encodeURIComponent(state.userId)}`);
+        const d = await res.json();
+        if (d.success && d.posts && d.posts.length > 0) {
+          const target = d.posts[0];
+          if (target.country_code && target.country_code !== "UN" && state.globe) {
+            const coord = COUNTRY_COORDINATES[target.country_code];
+            if (coord) {
+              state.globe.pointOfView({ lat: coord.lat, lng: coord.lng, altitude: 1.65 }, 1200);
+              highlightGlobeCoordinate(coord.lat, coord.lng, (EMOTION_MAP[target.emotion] || EMOTION_MAP.calm).color);
+            }
+          }
+          openCommentModal(target);
+        }
+      } catch (_) {}
+    }
 
     // ================= 页面初始化 =================
     window.addEventListener("DOMContentLoaded", () => {
@@ -3783,7 +4737,9 @@
       renderEmotionSelector();
       refreshDiurnalStatus();
       initGlobe();
-      loadEchoStream();
+      loadEchoStream(false).then(() => {
+        checkDeepLinkPost();
+      });
 
       setInterval(() => {
         refreshDiurnalStatus();
