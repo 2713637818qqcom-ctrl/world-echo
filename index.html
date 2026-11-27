@@ -21,8 +21,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400;500;600&display=swap" rel="stylesheet">
 
   <!-- Three.js & Globe.gl CDN -->
-  <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
-  <script src="https://unpkg.com/globe.gl@2.32.0/dist/globe.gl.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/globe.gl@2.32.0/dist/globe.gl.min.js"></script>
 
   <style>
     :root {
@@ -66,6 +66,11 @@
       margin: 0;
       padding: 0;
       -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
     }
 
     body {
@@ -151,10 +156,10 @@
     .hero-section {
       position: relative;
       width: 100%;
-      height: calc(100vh - 62px);
-      min-height: 520px;
+      height: calc(100vh - 58px);
+      min-height: 540px;
       overflow: hidden;
-      background: radial-gradient(ellipse at center 45%, #0F1626 0%, #0B0F19 75%);
+      background: radial-gradient(ellipse at 56% 48%, rgba(30, 58, 138, 0.24) 0%, rgba(11, 15, 25, 0.94) 56%, #060911 100%);
     }
 
     #globe-container {
@@ -164,26 +169,144 @@
     }
     #globe-container:active { cursor: grabbing; }
 
-    /* Hero centered floating title (Hidden to preserve unobstructed view of the 3D globe) */
-    .hero-floating-card {
-      display: none !important;
+    /* Left-side Editorial Hero Anchor & Live Whisper Card (Desktop wide viewports) */
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 0.95; box-shadow: 0 0 0 0 rgba(125, 211, 252, 0.55); }
+      50% { transform: scale(1.15); opacity: 1; box-shadow: 0 0 0 6px rgba(125, 211, 252, 0); }
     }
 
-    .hero-brand-title {
-      font-size: 2.75rem;
+    .hero-editorial-panel {
+      position: absolute;
+      left: 2.5rem;
+      top: 15%;
+      max-width: 345px;
+      z-index: 15;
+      pointer-events: auto;
+      animation: fadeInUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    }
+    .hero-live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-voice);
+      margin-bottom: 1rem;
+      font-weight: 500;
+    }
+    .hero-live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-voice);
+      animation: pulseDot 2.4s infinite ease-in-out;
+    }
+    .hero-editorial-title {
+      font-size: 1.68rem;
+      font-weight: 500;
+      line-height: 1.32;
+      letter-spacing: -0.01em;
+      word-break: keep-all;
+      color: #F8FAFC;
+      margin-bottom: 0.75rem;
+      text-shadow: 0 2px 24px rgba(0, 0, 0, 0.65);
+    }
+    .hero-editorial-desc {
+      font-size: 0.875rem;
+      line-height: 1.65;
+      color: #94A3B8;
+      font-weight: 300;
+      margin-bottom: 1.4rem;
+    }
+    .hero-cta-row {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      flex-wrap: wrap;
+    }
+    .btn-hero-primary {
+      background: #F8FAFC;
+      color: #0B0F19;
+      border: none;
+      padding: 0.55rem 1.15rem;
+      border-radius: var(--radius-full);
+      font-size: 0.82rem;
       font-weight: 600;
-      letter-spacing: 0.16em;
-      color: var(--text-main);
-      text-shadow: 0 0 50px rgba(125, 211, 252, 0.2), 0 2px 24px rgba(0, 0, 0, 0.75);
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 4px 20px rgba(248, 250, 252, 0.16);
+    }
+    .btn-hero-primary:hover {
+      background: #FFFFFF;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 24px rgba(125, 211, 252, 0.25);
+    }
+    .btn-hero-ghost {
+      background: rgba(255, 255, 255, 0.06);
+      color: #E2E8F0;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 0.52rem 1.05rem;
+      border-radius: var(--radius-full);
+      font-size: 0.82rem;
+      font-weight: 400;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      backdrop-filter: blur(12px);
+      transition: all 0.2s ease;
+    }
+    .btn-hero-ghost:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.28);
+      color: #FFFFFF;
     }
 
-    .hero-brand-sub {
-      font-size: 1.1rem;
-      font-weight: 400;
-      color: var(--text-muted);
-      letter-spacing: 0.08em;
-      margin-top: 0.6rem;
-      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.6);
+    .hero-whisper-card {
+      position: absolute;
+      left: 2.5rem;
+      bottom: 4.5rem;
+      width: 315px;
+      z-index: 15;
+      background: rgba(15, 23, 42, 0.62);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius-md);
+      padding: 0.9rem 1.05rem;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      cursor: pointer;
+      transition: transform 0.25s ease, border-color 0.25s ease, opacity 0.35s ease;
+      display: none;
+    }
+    .hero-whisper-card.visible { display: block; animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+    .hero-whisper-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(125, 211, 252, 0.35);
+    }
+    .whisper-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: #94A3B8;
+      margin-bottom: 0.4rem;
+    }
+    .whisper-loc { display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 500; color: #E2E8F0; }
+    .whisper-quote {
+      font-size: 0.82rem;
+      line-height: 1.55;
+      color: #CBD5E1;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
 
     /* Minimal Floating Pills on Hero */
@@ -258,53 +381,49 @@
       z-index: 6;
     }
 
-    /* Animated Scroll Down Indicator (Gentle Chevron) */
+    /* Animated Scroll Down Indicator (Crisp contrast) */
     .scroll-indicator-wrap {
       position: absolute;
-      bottom: 2rem;
+      bottom: 1.5rem;
       left: 50%;
       transform: translateX(-50%);
       z-index: 20;
       animation: chevronBounce 2.5s ease-in-out infinite;
       cursor: pointer;
-      color: var(--text-dim);
+      color: rgba(248, 250, 252, 0.78);
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 0.35rem;
+      gap: 0.25rem;
       transition: color 0.2s ease;
       user-select: none;
     }
     .scroll-indicator-wrap:hover { color: var(--accent-voice); }
-    .scroll-indicator-text { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 300; }
+    .scroll-indicator-text { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 400; }
 
-    /* Globe Legend Bottom-Left */
+    /* Globe Legend Bottom-Left (Minimal borderless whisper legend) */
     .globe-legend-wrap {
       position: absolute;
       bottom: 1.5rem;
-      left: 1.75rem;
+      left: 2.5rem;
       display: inline-flex;
       align-items: center;
       gap: 0.75rem;
-      background: rgba(15, 23, 42, 0.65);
-      backdrop-filter: blur(20px);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-full);
-      padding: 0.35rem 0.95rem;
+      background: transparent;
+      padding: 0.25rem 0;
       font-size: var(--font-caption);
-      color: var(--text-dim);
+      color: #94A3B8;
       z-index: 20;
-      box-shadow: var(--shadow-soft);
       pointer-events: auto;
     }
-    .legend-item { display: inline-flex; align-items: center; gap: 0.35rem; }
+    .legend-item { display: inline-flex; align-items: center; gap: 0.35rem; white-space: nowrap; }
     .legend-dot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; }
-    .legend-dot.voice { background: var(--accent-voice); }
-    .legend-dot.text { background: var(--accent-text); }
-    .legend-dot.sun { background: var(--accent-sun); }
-    .legend-divider { width: 1px; height: 10px; background: rgba(255, 255, 255, 0.1); }
+    .legend-dot.calm { background: #7BA5A1; box-shadow: 0 0 8px #7BA5A1; }
+    .legend-dot.love { background: #B58787; box-shadow: 0 0 8px #B58787; }
+    .legend-dot.sun { background: var(--accent-sun); box-shadow: 0 0 8px var(--accent-sun); }
+    .legend-divider { width: 1px; height: 10px; background: rgba(255, 255, 255, 0.14); }
 
-    /* Globe Toolbar Right-Center (Vertical Observatory Dock, completely avoids FAB collision) */
+    /* Globe Toolbar Right-Center (Higher contrast crisp icons) */
     .globe-toolbar-wrap {
       position: absolute;
       top: 50%;
@@ -314,10 +433,10 @@
       flex-direction: column;
       align-items: center;
       gap: 0.35rem;
-      background: rgba(15, 23, 42, 0.7);
+      background: rgba(15, 23, 42, 0.65);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
-      border: 1px solid var(--border-subtle);
+      border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: var(--radius-full);
       padding: 0.4rem 0.25rem;
       z-index: 20;
@@ -326,7 +445,7 @@
     .tool-btn {
       background: transparent;
       border: none;
-      color: var(--text-dim);
+      color: #94A3B8;
       width: 36px;
       height: 36px;
       border-radius: 50%;
@@ -336,10 +455,10 @@
       cursor: pointer;
       transition: all 0.2s ease;
     }
-    .tool-btn:hover { background: var(--bg-surface-hover); color: var(--text-main); }
+    .tool-btn:hover { background: rgba(255, 255, 255, 0.1); color: #FFFFFF; }
     .tool-divider { width: 16px; height: 1px; background: rgba(255, 255, 255, 0.08); margin: 2px 0; }
 
-    /* ================= 2. STICKY TOP HEADER (Seamless Glassmorphism) ================= */
+    /* ================= 2. STICKY TOP HEADER (Minimal De-cluttered Linear/Apple Glass) ================= */
     .site-header {
       position: sticky;
       top: 0;
@@ -348,39 +467,67 @@
       z-index: 100;
       backdrop-filter: blur(24px);
       -webkit-backdrop-filter: blur(24px);
-      background: rgba(11, 15, 25, 0.82);
-      border-bottom: 1px solid var(--border-subtle);
-      padding: 0.7rem 2rem;
+      background: rgba(7, 10, 18, 0.74);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 0.65rem 2.25rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 1rem;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
       transition: background 0.3s ease, border-color 0.3s ease;
     }
     .header-left {
       display: flex;
       align-items: center;
-      gap: 1.25rem;
+      gap: 1.5rem;
       flex-wrap: nowrap;
       min-width: 0;
+    }
+    .header-solar-capsule {
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      backdrop-filter: none !important;
+      padding: 0 !important;
+      color: rgba(248, 250, 252, 0.65);
     }
     .header-right {
       display: flex;
       align-items: center;
-      gap: 0.75rem;
+      gap: 0.85rem;
       flex-wrap: nowrap;
     }
     .header-user-actions {
       display: flex;
       align-items: center;
-      gap: 0.65rem;
+      gap: 0.45rem;
       flex-shrink: 0;
     }
+    /* Unified Segmented Control instead of 3 bordered pills */
     .day-night-toggle-group {
       display: flex;
       align-items: center;
-      gap: 0.35rem;
+      gap: 2px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius-full);
+      padding: 3px;
+    }
+    .day-night-toggle-group .pill-capsule {
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      backdrop-filter: none;
+      padding: 0.25rem 0.72rem;
+      color: #94A3B8;
+    }
+    .day-night-toggle-group .pill-capsule:hover {
+      color: #F8FAFC;
+      background: rgba(255, 255, 255, 0.05);
+    }
+    .day-night-toggle-group .pill-capsule.active {
+      background: rgba(255, 255, 255, 0.13);
+      color: #FFFFFF;
     }
 
     .brand-link {
@@ -408,11 +555,10 @@
 
     .lang-dropdown {
       color-scheme: dark;
-      background-color: #0F172A;
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-main);
-      padding: 0.38rem 2rem 0.38rem 0.85rem;
+      background-color: transparent;
+      border: 1px solid transparent;
+      color: #CBD5E1;
+      padding: 0.36rem 1.75rem 0.36rem 0.65rem;
       border-radius: var(--radius-full);
       font-size: var(--font-caption);
       font-family: inherit;
@@ -424,11 +570,11 @@
       -moz-appearance: none;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394A3B8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
       background-repeat: no-repeat;
-      background-position: right 0.75rem center;
+      background-position: right 0.6rem center;
     }
     .lang-dropdown:hover, .lang-dropdown:focus {
-      background-color: #1E293B;
-      border-color: var(--border-hover);
+      background-color: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.12);
       color: #FFFFFF;
     }
 
@@ -504,6 +650,11 @@
     }
 
     /* Sidebar Structure */
+    .observatory-sidebar,
+    .stream-column {
+      min-width: 0;
+      max-width: 100%;
+    }
     .observatory-sidebar {
       display: flex;
       flex-direction: column;
@@ -886,22 +1037,22 @@
     }
 
     .ambient-pill-btn {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border-subtle);
-      padding: 0.35rem 0.75rem;
+      background: transparent;
+      border: 1px solid transparent;
+      padding: 0.35rem 0.65rem;
       border-radius: var(--radius-full);
       font-size: var(--font-caption);
       display: inline-flex;
       align-items: center;
       gap: 0.38rem;
-      color: var(--text-muted);
+      color: #CBD5E1;
       cursor: pointer;
       transition: all 0.2s ease;
       white-space: nowrap;
       font-family: inherit;
     }
-    .ambient-pill-btn:hover { background: var(--bg-surface-hover); color: var(--text-main); border-color: var(--border-hover); }
-    .ambient-pill-btn.active { background: rgba(125, 211, 252, 0.12); border-color: rgba(125, 211, 252, 0.35); color: var(--accent-voice); }
+    .ambient-pill-btn:hover { background: rgba(255, 255, 255, 0.06); color: #FFFFFF; border-color: rgba(255, 255, 255, 0.12); }
+    .ambient-pill-btn.active { background: rgba(125, 211, 252, 0.14); border-color: rgba(125, 211, 252, 0.35); color: var(--accent-voice); }
 
     .radio-mini-dock {
       position: fixed;
@@ -1449,7 +1600,7 @@
 
     @media (max-width: 1024px) {
       .main-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         padding: 2rem 1.25rem;
         gap: 2rem;
       }
@@ -1460,6 +1611,7 @@
       .header-solar-capsule { display: none; }
       .brand-meta p { display: none; }
       .site-header { padding: 0.65rem 1.2rem; }
+      .hero-editorial-panel, .hero-whisper-card { display: none !important; }
     }
 
     /* Mobile: <768px */
@@ -1622,13 +1774,42 @@
   <section class="hero-section" id="hero-section">
     <div id="globe-container"></div>
 
-    <!-- 已经彻底移除原先挡在地球正中央的大 Logo 卡片，还 3D 地球以完整的纯净全貌 -->
+    <!-- Left Editorial Focus & Live Pulse (Wide desktop starry space, zero globe overlap) -->
+    <div class="hero-editorial-panel">
+      <div class="hero-live-badge">
+        <span class="hero-live-dot"></span>
+        <span id="hero-live-count-label">LIVE · WORLD ECHO</span>
+      </div>
+      <h2 class="hero-editorial-title" data-i18n="hero_headline">听见晨昏线另一端的轻声心跳</h2>
+      <p class="hero-editorial-desc" data-i18n="hero_subcopy">无需注册，没有算法。把此刻的语音或文字留在实时昼夜流转的地球之上，与陌生人隔空共鸣。</p>
+      <div class="hero-cta-row">
+        <button class="btn-hero-primary" id="btn-hero-compose">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          <span data-i18n="hero_cta_send">留下回声</span>
+        </button>
+        <button class="btn-hero-ghost" id="btn-hero-radio">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3" fill="currentColor"/></svg>
+          <span data-i18n="btn_night_radio">深夜电台</span>
+        </button>
+      </div>
+    </div>
 
-    <!-- Globe Legend Bottom-Left -->
+    <!-- Floating Live Whisper Card -->
+    <div class="hero-whisper-card" id="hero-whisper-card">
+      <div class="whisper-meta">
+        <span class="whisper-loc">
+          <span class="legend-dot" id="whisper-mood-dot" style="background:#7BA5A1;"></span>
+          <span id="whisper-country-time">--</span>
+        </span>
+        <span id="whisper-mood-name">--</span>
+      </div>
+      <div class="whisper-quote" id="whisper-quote-text">...</div>
+    </div>
+
+    <!-- Globe Legend Bottom-Left (Matches Emotion Glow Particles & Terminator) -->
     <div class="globe-legend-wrap">
-      <span class="legend-item"><span class="legend-dot voice"></span><span data-i18n="legend_voice">声音回声</span></span>
-      <span class="legend-divider"></span>
-      <span class="legend-item"><span class="legend-dot text"></span><span data-i18n="legend_text">文字信笺</span></span>
+      <span class="legend-item"><span class="legend-dot calm"></span><span data-i18n="emotion_calm">平静</span></span>
+      <span class="legend-item"><span class="legend-dot love"></span><span data-i18n="emotion_love">温暖</span></span>
       <span class="legend-divider"></span>
       <span class="legend-item"><span class="legend-dot sun"></span><span data-i18n="legend_sun">晨昏光影</span></span>
     </div>
@@ -2074,6 +2255,8 @@
         toast_code_parse_err: "恢复码解析失败", toast_lang_switched: "语言已切换",
         loading_comments: "接收回复中...", load_comments_err: "加载回复失败",
         tooltip_toggle_spin: "切换地球自转", tooltip_focus_sun: "聚焦太阳直射点", tooltip_reset_view: "全球全景视角",
+        hero_headline: "听见晨昏线另一端的轻声心跳", hero_subcopy: "无需注册，没有算法。把此刻的语音或文字留在实时昼夜流转的地球之上，与陌生人隔空共鸣。",
+        hero_cta_send: "留下回声", hero_live_stat: "LIVE · 已收集 {count} 缕回声",
       },
       en: {
         site_title: "WORLD ECHO", site_subtitle: "World Echo · Serene Haven",
@@ -2141,6 +2324,8 @@
         toast_code_parse_err: "Failed to parse recovery code", toast_lang_switched: "Language updated",
         loading_comments: "Loading replies...", load_comments_err: "Failed to load replies",
         tooltip_toggle_spin: "Toggle auto-rotation", tooltip_focus_sun: "Focus subsolar point", tooltip_reset_view: "Global view",
+        hero_headline: "Hear quiet heartbeats across the terminator", hero_subcopy: "No sign-up, no algorithms. Leave an anonymous voice or note on a living 3D Earth.",
+        hero_cta_send: "Leave an Echo", hero_live_stat: "LIVE · {count} ECHOES ACROSS EARTH",
       },
       ja: {
         site_title: "WORLD ECHO", site_subtitle: "ワールドエコー · 静謐の彼方",
@@ -2206,6 +2391,8 @@
         toast_code_parse_err: "復元コードの解析に失敗しました", toast_lang_switched: "言語を切り替えました",
         loading_comments: "返信を読み込み中...", load_comments_err: "読み込み失敗",
         tooltip_toggle_spin: "自転切り替え", tooltip_focus_sun: "太陽直下点にフォーカス", tooltip_reset_view: "地球全体を表示",
+        hero_headline: "昼と夜の狭間で、世界の鼓動を聴く", hero_subcopy: "登録不要・アルゴリズムなし。リアルタイムで移り変わる地球に、匿名の声や言葉を残そう。",
+        hero_cta_send: "エコーを残す", hero_live_stat: "LIVE · {count} 件の心声",
       },
       ko: {
         site_title: "WORLD ECHO", site_subtitle: "월드 에코 · 고요한 울림",
@@ -2271,6 +2458,8 @@
         toast_code_parse_err: "복원 코드 해석 실패", toast_lang_switched: "언어가 변경되었습니다",
         loading_comments: "답글 불러오는 중...", load_comments_err: "불러오기 실패",
         tooltip_toggle_spin: "자전 전환", tooltip_focus_sun: "태양 직하점 보기", tooltip_reset_view: "전체 보기",
+        hero_headline: "낮과 밤의 경계 너머, 고요한 울림을 듣다", hero_subcopy: "가입도 알고리즘도 없이, 실시간 지구 위에 당신의 목소리와 이야기를 남겨보세요.",
+        hero_cta_send: "에코 남기기", hero_live_stat: "LIVE · {count}개의 에코",
       },
       es: {
         site_title: "WORLD ECHO", site_subtitle: "World Echo · Calma Profunda",
@@ -2333,6 +2522,8 @@
         toast_code_parse_err: "Error al leer el código", toast_lang_switched: "Idioma actualizado",
         loading_comments: "Cargando respuestas...", load_comments_err: "Error al cargar",
         tooltip_toggle_spin: "Alternar rotación", tooltip_focus_sun: "Enfocar sol", tooltip_reset_view: "Vista global",
+        hero_headline: "Escucha latidos al otro lado del crepúsculo", hero_subcopy: "Sin registro ni algoritmos. Deja una nota de voz o texto en la Tierra en tiempo real.",
+        hero_cta_send: "Dejar un Eco", hero_live_stat: "EN VIVO · {count} ECOS",
       },
       fr: {
         site_title: "WORLD ECHO", site_subtitle: "World Echo · Havre de Paix",
@@ -2395,6 +2586,8 @@
         toast_code_parse_err: "Échec de lecture", toast_lang_switched: "Langue modifiée",
         loading_comments: "Chargement des réponses...", load_comments_err: "Échec du chargement",
         tooltip_toggle_spin: "Rotation", tooltip_focus_sun: "Point solaire", tooltip_reset_view: "Vue globale",
+        hero_headline: "Écoutez le monde de l'autre côté de la nuit", hero_subcopy: "Sans inscription, sans algorithme. Déposez une voix ou un mot sur cette Terre en direct.",
+        hero_cta_send: "Laisser un Écho", hero_live_stat: "EN DIRECT · {count} ÉCHOS",
       },
       de: {
         site_title: "WORLD ECHO", site_subtitle: "World Echo · Stille Einkehr",
@@ -2457,6 +2650,8 @@
         toast_code_parse_err: "Fehler beim Parsen", toast_lang_switched: "Sprache geändert",
         loading_comments: "Lade Antworten...", load_comments_err: "Ladefehler",
         tooltip_toggle_spin: "Rotation umschalten", tooltip_focus_sun: "Sonnenpunkt", tooltip_reset_view: "Globale Ansicht",
+        hero_headline: "Höre stille Stimmen jenseits der Dämmerung", hero_subcopy: "Keine Anmeldung, kein Algorithmus. Hinterlasse eine anonyme Spur auf der Erde in Echtzeit.",
+        hero_cta_send: "Echo senden", hero_live_stat: "LIVE · {count} ECHOS",
       },
       ru: {
         site_title: "WORLD ECHO", site_subtitle: "World Echo · Тихая гавань",
@@ -2519,6 +2714,8 @@
         toast_code_parse_err: "Ошибка разбора кода", toast_lang_switched: "Язык изменён",
         loading_comments: "Загрузка откликов...", load_comments_err: "Ошибка загрузки",
         tooltip_toggle_spin: "Вращение Земли", tooltip_focus_sun: "К Солнцу", tooltip_reset_view: "Весь мир",
+        hero_headline: "Услышьте тихое сердцебиение за линией заката", hero_subcopy: "Без регистрации и алгоритмов. Оставьте голос или письмо на живой 3D-Земле.",
+        hero_cta_send: "Оставить эхо", hero_live_stat: "В ЭФИРЕ · {count} ЭХА",
       },
       ar: {
         site_title: "WORLD ECHO", site_subtitle: "صدى العالم · ملاذ السكينة",
@@ -2581,6 +2778,8 @@
         toast_code_parse_err: "فشل قراءة الرمز", toast_lang_switched: "تم تغيير اللغة",
         loading_comments: "جارٍ تحميل الردود...", load_comments_err: "فشل التحميل",
         tooltip_toggle_spin: "تبديل الدوران", tooltip_focus_sun: "التركيز على الشمس", tooltip_reset_view: "عرض عالمي",
+        hero_headline: "استمع لنبض العالم عبر خط الفجر والغسق", hero_subcopy: "بلا تسجيل وبلا خوارزميات. اترك همسة صوتية أو نصية فوق كوكب الأرض الحي.",
+        hero_cta_send: "اترك صدى", hero_live_stat: "مباشر · {count} صدى",
       }
     };
 
@@ -2737,6 +2936,10 @@
       ambientCtx: null,
       ambientGain: null,
       ambientNodes: [],
+      whisperIndex: 0,
+      whisperInterval: null,
+      whisperCurrentPost: null,
+      whisperPaused: false,
     };
 
     // 翻译辅助函数
@@ -2818,6 +3021,7 @@
       updateSolarInfoBar();
       updateActiveCountryUI();
       renderPosts(state.cachedPosts);
+      renderWhisperCard();
     }
 
     function initLanguage() {
@@ -3034,7 +3238,7 @@
         positions[i * 3 + 2] = radius * Math.cos(phi);
 
         const c = palette[Math.floor(Math.random() * palette.length)];
-        const dim = 0.45 + Math.random() * 0.55;
+        const dim = 0.65 + Math.random() * 0.35;
         colors[i * 3] = c.r * dim;
         colors[i * 3 + 1] = c.g * dim;
         colors[i * 3 + 2] = c.b * dim;
@@ -3045,11 +3249,11 @@
       geometry.setAttribute("color", new THREE.BufferAttribute(colors, 3));
 
       const material = new THREE.PointsMaterial({
-        size: 3.4,
+        size: 4.8,
         map: getGlowTexture(),
         vertexColors: true,
         transparent: true,
-        opacity: 0.78,
+        opacity: 0.92,
         blending: THREE.AdditiveBlending,
         depthWrite: false,
         sizeAttenuation: true,
@@ -3113,8 +3317,9 @@
       const container = document.getElementById("globe-container");
 
       const textureLoader = new THREE.TextureLoader();
-      const dayTexture = textureLoader.load("https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg");
-      const nightTexture = textureLoader.load("https://unpkg.com/three-globe/example/img/earth-night.jpg");
+      textureLoader.setCrossOrigin("anonymous");
+      const dayTexture = textureLoader.load("https://cdn.jsdelivr.net/npm/three-globe@2.41.12/example/img/earth-blue-marble.jpg");
+      const nightTexture = textureLoader.load("https://cdn.jsdelivr.net/npm/three-globe@2.41.12/example/img/earth-night.jpg");
 
       const globeMaterial = new THREE.ShaderMaterial({
         uniforms: {
@@ -3122,9 +3327,74 @@
           nightTexture: { value: nightTexture },
           uSunLat: { value: 0.0 },
           uSunLng: { value: 0.0 },
+          uTime: { value: 0.0 },
         },
-        vertexShader: `varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
-        fragmentShader: `uniform sampler2D dayTexture; uniform sampler2D nightTexture; uniform float uSunLat; uniform float uSunLng; varying vec2 vUv; const float PI = 3.14159265359; void main() { float lng = (vUv.x - 0.5) * 2.0 * PI; float lat = (vUv.y - 0.5) * PI; float dotProd = sin(lat) * sin(uSunLat) + cos(lat) * cos(uSunLat) * cos(lng - uSunLng); float t = smoothstep(-0.16, 0.16, dotProd); vec4 dayRaw = texture2D(dayTexture, vUv); vec4 nightRaw = texture2D(nightTexture, vUv); vec3 calmDay = dayRaw.rgb * vec3(0.72, 0.78, 0.86); vec3 calmNight = nightRaw.rgb * vec3(1.1, 1.05, 0.95); vec3 mixedColor = mix(calmNight, calmDay, t); float twilight = (1.0 - smoothstep(0.0, 0.16, abs(dotProd))) * 0.22; vec3 sunsetGlow = vec3(0.82, 0.55, 0.38) * twilight; gl_FragColor = vec4(mixedColor + sunsetGlow, 1.0); }`
+        vertexShader: `
+          varying vec2 vUv;
+          varying vec3 vNormal;
+          varying vec3 vViewPosition;
+          void main() {
+            vUv = uv;
+            vNormal = normalize(normalMatrix * normal);
+            vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
+            vViewPosition = -mvPosition.xyz;
+            gl_Position = projectionMatrix * mvPosition;
+          }
+        `,
+        fragmentShader: `
+          uniform sampler2D dayTexture;
+          uniform sampler2D nightTexture;
+          uniform float uSunLat;
+          uniform float uSunLng;
+          uniform float uTime;
+          varying vec2 vUv;
+          varying vec3 vNormal;
+          varying vec3 vViewPosition;
+          const float PI = 3.14159265359;
+
+          float cloudLayer(vec2 uv, float t) {
+            vec2 p = vec2(uv.x * 6.0 + t * 0.008, uv.y * 3.0);
+            float n = sin(p.x * 2.3 + sin(p.y * 3.1)) * cos(p.y * 2.7 - sin(p.x * 1.7));
+            n += 0.5 * sin(p.x * 5.7 - t * 0.015 + cos(p.y * 6.1));
+            return smoothstep(0.35, 0.95, n * 0.5 + 0.5);
+          }
+
+          void main() {
+            float lng = (vUv.x - 0.5) * 2.0 * PI;
+            float lat = (vUv.y - 0.5) * PI;
+            float dotProd = sin(lat) * sin(uSunLat) + cos(lat) * cos(uSunLat) * cos(lng - uSunLng);
+            float dayMask = smoothstep(-0.14, 0.16, dotProd);
+
+            vec4 dayRaw = texture2D(dayTexture, vUv);
+            vec4 nightRaw = texture2D(nightTexture, vUv);
+
+            float luma = dot(dayRaw.rgb, vec3(0.299, 0.587, 0.114));
+            vec3 desaturated = mix(dayRaw.rgb, vec3(luma), 0.32);
+            vec3 calmDay = desaturated * vec3(0.76, 0.84, 0.96);
+
+            float waterMask = smoothstep(0.02, 0.12, dayRaw.b - max(dayRaw.r, dayRaw.g) * 0.95);
+            float sunSpec = pow(max(0.0, dotProd), 5.0) * waterMask * 0.18;
+            calmDay += vec3(0.45, 0.72, 0.98) * sunSpec;
+
+            float clouds = cloudLayer(vUv, uTime);
+            calmDay = mix(calmDay, vec3(0.84, 0.90, 0.98), clouds * 0.16 * smoothstep(-0.08, 0.35, dotProd));
+
+            vec3 nightFloor = vec3(0.024, 0.042, 0.086);
+            vec3 calmNight = max(nightRaw.rgb * vec3(1.42, 1.28, 1.08), nightFloor);
+
+            vec3 mixedColor = mix(calmNight, calmDay, dayMask);
+
+            float twilightCore = (1.0 - smoothstep(0.0, 0.13, abs(dotProd))) * 0.19;
+            float twilightOuter = (1.0 - smoothstep(0.0, 0.24, abs(dotProd))) * 0.14;
+            vec3 twilightGlow = vec3(0.86, 0.56, 0.36) * twilightCore + vec3(0.22, 0.42, 0.78) * twilightOuter;
+
+            vec3 viewDir = normalize(vViewPosition);
+            float fresnel = pow(1.0 - max(0.0, dot(normalize(vNormal), viewDir)), 3.2);
+            vec3 rimColor = mix(vec3(0.18, 0.38, 0.76), vec3(0.48, 0.82, 0.99), smoothstep(-0.2, 0.45, dotProd));
+
+            gl_FragColor = vec4(mixedColor + twilightGlow + rimColor * fresnel * 0.56, 1.0);
+          }
+        `
       });
 
       state.globeMaterial = globeMaterial;
@@ -3133,8 +3403,8 @@
         .globeMaterial(globeMaterial)
         .backgroundColor("rgba(11, 15, 25, 0)")
         .showAtmosphere(true)
-        .atmosphereColor("#334155")
-        .atmosphereAltitude(0.14)
+        .atmosphereColor("#38BDF8")
+        .atmosphereAltitude(0.16)
         .pointOfView({ lat: 20, lng: 110, altitude: getResponsiveGlobeAltitude() });
 
       // 添加 3D 程序化深空星海
@@ -3213,7 +3483,7 @@
 
       // 数据映射：留言越多，光晕半径越大，且不透明度越高
       const total = d.total || 1;
-      const baseRadius = Math.min(3.2 + Math.log2(total + 1) * 2.0, 13.0);
+      const baseRadius = Math.min(4.6 + Math.log2(total + 1) * 2.4, 16.0);
       // 颜色的透明度整体设置在 0.60 - 0.80 之间，柔和不刺眼
       const baseOpacity = Math.min(0.60 + Math.min(total, 20) * 0.01, 0.80);
 
@@ -3273,6 +3543,9 @@
     // 呼吸动画渲染循环：正弦波缩放、昼夜联动明暗及 3D 星空缓慢旋转
     function animateGlowParticles(timestamp) {
       const time = (timestamp || performance.now()) * 0.001;
+      if (state.globeMaterial && state.globeMaterial.uniforms && state.globeMaterial.uniforms.uTime) {
+        state.globeMaterial.uniforms.uTime.value = time;
+      }
       if (state.starField) {
         state.starField.rotation.y = time * 0.006;
         state.starField.rotation.x = Math.sin(time * 0.003) * 0.04;
@@ -3586,6 +3859,14 @@
       updateComposerStep(1);
     });
 
+    const btnHeroCompose = document.getElementById("btn-hero-compose");
+    if (btnHeroCompose) {
+      btnHeroCompose.addEventListener("click", () => {
+        composerOverlay.classList.add("active");
+        updateComposerStep(1);
+      });
+    }
+
     btnCloseComposer.addEventListener("click", () => {
       composerOverlay.classList.remove("active");
     });
@@ -3850,6 +4131,7 @@
         }
 
         renderPosts(state.cachedPosts);
+        updateHeroWhisper();
 
         if (loadMoreWrap && loadMoreBtn) {
           const hasMore = state.cachedPosts.length < state.totalCount;
@@ -3881,6 +4163,10 @@
       });
 
       summaryEl.textContent = t("mood_summary", { count: totalCount });
+      const heroLiveLabel = document.getElementById("hero-live-count-label");
+      if (heroLiveLabel) {
+        heroLiveLabel.textContent = t("hero_live_stat", { count: totalCount });
+      }
 
       EMOTION_KEYS.forEach(key => {
         const item = EMOTION_MAP[key];
@@ -4287,6 +4573,74 @@
     }
 
     btnNightRadio.addEventListener("click", toggleNightRadio);
+    const btnHeroRadio = document.getElementById("btn-hero-radio");
+    if (btnHeroRadio) btnHeroRadio.addEventListener("click", toggleNightRadio);
+
+    // ================= Hero Live Whisper Card =================
+    function renderWhisperCard() {
+      const card = document.getElementById("hero-whisper-card");
+      if (!card) return;
+      const posts = (state.cachedPosts || []).filter(p => (p.text_content && p.text_content.trim()) || p.content_type === "voice");
+      if (posts.length === 0) {
+        card.classList.remove("visible");
+        state.whisperCurrentPost = null;
+        return;
+      }
+      const post = posts[state.whisperIndex % posts.length];
+      state.whisperCurrentPost = post;
+      const emotionKey = EMOTION_MAP[post.emotion] ? post.emotion : "calm";
+      const emotionData = EMOTION_MAP[emotionKey];
+      const dotEl = document.getElementById("whisper-mood-dot");
+      const locEl = document.getElementById("whisper-country-time");
+      const moodEl = document.getElementById("whisper-mood-name");
+      const quoteEl = document.getElementById("whisper-quote-text");
+
+      if (dotEl) dotEl.style.background = emotionData.color;
+      if (locEl) locEl.textContent = `${getCountryDisplayName(post.country_code)} · ${formatTimeAgo(post.created_at)}`;
+      if (moodEl) {
+        moodEl.textContent = t("emotion_" + emotionKey) || emotionKey;
+        moodEl.style.color = emotionData.color;
+      }
+      if (quoteEl) {
+        quoteEl.textContent = (post.text_content && post.text_content.trim())
+          ? post.text_content.trim()
+          : `🎙 ${post.nickname || t("user_default")} (${post.duration || 0}s)`;
+      }
+      card.classList.add("visible");
+    }
+
+    function updateHeroWhisper() {
+      state.whisperIndex = 0;
+      renderWhisperCard();
+      if (state.whisperInterval) clearInterval(state.whisperInterval);
+      state.whisperInterval = setInterval(() => {
+        if (state.whisperPaused) return;
+        const count = (state.cachedPosts || []).filter(p => (p.text_content && p.text_content.trim()) || p.content_type === "voice").length;
+        if (count > 1) {
+          state.whisperIndex = (state.whisperIndex + 1) % count;
+          renderWhisperCard();
+        }
+      }, 6000);
+    }
+
+    const heroWhisperCard = document.getElementById("hero-whisper-card");
+    if (heroWhisperCard) {
+      heroWhisperCard.addEventListener("mouseenter", () => { state.whisperPaused = true; });
+      heroWhisperCard.addEventListener("mouseleave", () => { state.whisperPaused = false; });
+      heroWhisperCard.addEventListener("click", () => {
+        const post = state.whisperCurrentPost;
+        if (!post) return;
+        if (post.country_code && post.country_code !== "UN" && state.globe) {
+          const coord = COUNTRY_COORDINATES[post.country_code];
+          if (coord) {
+            const emColor = (EMOTION_MAP[post.emotion] || EMOTION_MAP.calm).color;
+            state.globe.pointOfView({ lat: coord.lat, lng: coord.lng, altitude: 1.65 }, 1000);
+            highlightGlobeCoordinate(coord.lat, coord.lng, emColor);
+          }
+        }
+        openCommentModal(post);
+      });
+    }
     document.getElementById("btn-radio-next").addEventListener("click", playNextRadioEcho);
     document.getElementById("btn-radio-stop").addEventListener("click", () => stopNightRadio(true));
 
