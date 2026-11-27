@@ -299,13 +299,94 @@
       color: var(--accent-danger);
     }
 
-    /* 选项卡导航 */
+    /* 选项卡与检索工具条 */
+    .admin-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.75rem;
+    }
+
     .admin-tabs {
       display: flex;
       gap: 0.6rem;
-      border-bottom: 1px solid var(--border-subtle);
-      margin-bottom: 1.5rem;
-      padding-bottom: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .admin-filters {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .admin-search-input {
+      background: rgba(11, 15, 25, 0.8);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 0.45rem 0.85rem;
+      color: var(--text-main);
+      font-size: 0.82rem;
+      width: 220px;
+      margin-bottom: 0 !important;
+      outline: none;
+    }
+
+    .admin-select {
+      color-scheme: dark;
+      background: rgba(11, 15, 25, 0.85);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 0.45rem 0.75rem;
+      color: var(--text-main);
+      font-size: 0.82rem;
+      font-family: inherit;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .admin-select option {
+      background-color: #0F172A;
+      color: #F8FAFC;
+    }
+
+    .report-reasons-box {
+      margin-top: 0.65rem;
+      padding: 0.65rem 0.85rem;
+      background: rgba(185, 28, 28, 0.08);
+      border: 1px solid rgba(248, 113, 113, 0.2);
+      border-radius: var(--radius-sm);
+      font-size: 0.78rem;
+      color: #FCA5A5;
+    }
+
+    .report-reason-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.2rem 0;
+      border-bottom: 1px dashed rgba(248, 113, 113, 0.12);
+    }
+
+    .report-reason-row:last-child {
+      border-bottom: none;
+    }
+
+    .admin-pagination {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 1.5rem;
+      padding: 0.9rem 1.2rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      font-size: 0.82rem;
+      color: var(--text-muted);
     }
 
     .admin-tab {
@@ -643,33 +724,54 @@
       </div>
     </div>
 
-    <!-- 标签页导航 -->
-    <div class="admin-tabs">
-      <div class="admin-tab active" data-tab="reported">
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/>
-          <line x1="12" y1="9" x2="12" y2="13"/>
-          <line x1="12" y1="17" x2="12.01" y2="17"/>
-        </svg>
-        <span>违规举报处理</span>
-        <span class="tab-badge" id="tab-reported-count">0</span>
+    <!-- 标签页与检索栏 -->
+    <div class="admin-toolbar">
+      <div class="admin-tabs">
+        <div class="admin-tab active" data-tab="reported">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/>
+            <line x1="12" y1="9" x2="12" y2="13"/>
+            <line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+          <span>违规举报处理</span>
+          <span class="tab-badge" id="tab-reported-count">0</span>
+        </div>
+        <div class="admin-tab" data-tab="all">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="8" y1="6" x2="21" y2="6"/>
+            <line x1="8" y1="12" x2="21" y2="12"/>
+            <line x1="8" y1="18" x2="21" y2="18"/>
+            <line x1="3" y1="6" x2="3.01" y2="6"/>
+            <line x1="3" y1="12" x2="3.01" y2="12"/>
+            <line x1="3" y1="18" x2="3.01" y2="18"/>
+          </svg>
+          <span>全站留言审查</span>
+        </div>
       </div>
-      <div class="admin-tab" data-tab="all">
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="8" y1="6" x2="21" y2="6"/>
-          <line x1="8" y1="12" x2="21" y2="12"/>
-          <line x1="8" y1="18" x2="21" y2="18"/>
-          <line x1="3" y1="6" x2="3.01" y2="6"/>
-          <line x1="3" y1="12" x2="3.01" y2="12"/>
-          <line x1="3" y1="18" x2="3.01" y2="18"/>
-        </svg>
-        <span>全站留言审查</span>
+
+      <div class="admin-filters">
+        <select id="filter-type" class="admin-select">
+          <option value="all">全部类型</option>
+          <option value="voice">仅声音</option>
+          <option value="text">仅文字</option>
+        </select>
+        <input type="text" id="admin-search-input" class="admin-search-input" placeholder="搜索 ID / 昵称 / 内容 / 国家...">
+        <button class="btn btn-secondary" id="btn-admin-search" style="padding: 0.42rem 0.85rem;">检索</button>
       </div>
     </div>
 
     <!-- 列表展示区 -->
     <div id="posts-container" class="post-table">
       <div style="text-align: center; color: var(--text-muted); padding: 3rem;">加载数据中...</div>
+    </div>
+
+    <!-- 分页条 -->
+    <div class="admin-pagination" id="admin-pagination" style="display: none;">
+      <span id="admin-page-info">共 0 条记录</span>
+      <div style="display: flex; gap: 0.5rem;">
+        <button class="btn btn-secondary" id="btn-prev-page" style="padding: 0.35rem 0.8rem;">上一页</button>
+        <button class="btn btn-secondary" id="btn-next-page" style="padding: 0.35rem 0.8rem;">下一页</button>
+      </div>
     </div>
   </main>
 
@@ -685,6 +787,17 @@
   <script>
     let adminPassword = sessionStorage.getItem("we_admin_password") || "";
     let activeTab = "reported";
+    let adminOffset = 0;
+    const ADMIN_LIMIT = 20;
+    let adminTotal = 0;
+
+    const COUNTRY_DISPLAY_MAP = {
+      CN: "中国 (CN)",
+      TW: "中国台湾 (TW)",
+      HK: "中国香港 (HK)",
+      MO: "中国澳门 (MO)",
+      UN: "深空孤岛 (UN)"
+    };
 
     function showToast(msg) {
       const toast = document.getElementById("toast-el");
@@ -735,8 +848,40 @@
         document.querySelectorAll(".admin-tab").forEach(t => t.classList.remove("active"));
         tab.classList.add("active");
         activeTab = tab.dataset.tab;
+        adminOffset = 0;
         fetchAdminData();
       });
+    });
+
+    document.getElementById("filter-type").addEventListener("change", () => {
+      adminOffset = 0;
+      fetchAdminData();
+    });
+
+    document.getElementById("btn-admin-search").addEventListener("click", () => {
+      adminOffset = 0;
+      fetchAdminData();
+    });
+
+    document.getElementById("admin-search-input").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        adminOffset = 0;
+        fetchAdminData();
+      }
+    });
+
+    document.getElementById("btn-prev-page").addEventListener("click", () => {
+      if (adminOffset >= ADMIN_LIMIT) {
+        adminOffset -= ADMIN_LIMIT;
+        fetchAdminData();
+      }
+    });
+
+    document.getElementById("btn-next-page").addEventListener("click", () => {
+      if (adminOffset + ADMIN_LIMIT < adminTotal) {
+        adminOffset += ADMIN_LIMIT;
+        fetchAdminData();
+      }
     });
 
     // 请求管理数据
@@ -749,7 +894,16 @@
       if (activeTab === "reported") {
         params.append("reported", "1");
       }
-      params.append("limit", "50");
+      const filterType = document.getElementById("filter-type").value;
+      if (filterType !== "all") {
+        params.append("type", filterType);
+      }
+      const searchQ = document.getElementById("admin-search-input").value.trim();
+      if (searchQ) {
+        params.append("q", searchQ);
+      }
+      params.append("limit", String(ADMIN_LIMIT));
+      params.append("offset", String(adminOffset));
 
       try {
         const res = await fetch(`/api/echo?${params.toString()}`, {
@@ -776,6 +930,19 @@
           document.getElementById("tab-reported-count").textContent = data.admin_stats.reported_posts;
           document.getElementById("stat-hidden-posts").textContent = data.admin_stats.hidden_posts;
           document.getElementById("stat-total-users").textContent = data.admin_stats.total_users;
+        }
+
+        adminTotal = data.total_count || 0;
+        const paginationBar = document.getElementById("admin-pagination");
+        if (adminTotal > 0) {
+          const currentPage = Math.floor(adminOffset / ADMIN_LIMIT) + 1;
+          const totalPages = Math.max(1, Math.ceil(adminTotal / ADMIN_LIMIT));
+          document.getElementById("admin-page-info").textContent = `第 ${currentPage} / ${totalPages} 页 · 共 ${adminTotal} 条记录`;
+          document.getElementById("btn-prev-page").disabled = adminOffset === 0;
+          document.getElementById("btn-next-page").disabled = adminOffset + ADMIN_LIMIT >= adminTotal;
+          paginationBar.style.display = "flex";
+        } else {
+          paginationBar.style.display = "none";
         }
 
         renderAdminPosts(data.posts || []);
@@ -825,11 +992,24 @@
 
         const reportBadgeClass = post.reports_count > 0 ? "meta-tag tag-danger" : "meta-tag";
 
+        const countryDisplay = COUNTRY_DISPLAY_MAP[post.country_code] || post.country_code;
+        const reportDetailsHTML = (post.report_details && post.report_details.length > 0) ? `
+          <div class="report-reasons-box">
+            <div style="font-weight: 600; margin-bottom: 0.3rem;">举报理由明细：</div>
+            ${post.report_details.map(r => `
+              <div class="report-reason-row">
+                <span>${escapeHTML(r.reason)}</span>
+                <span style="opacity: 0.7; white-space: nowrap;">${escapeHTML(r.created_at || "")}</span>
+              </div>
+            `).join("")}
+          </div>
+        ` : "";
+
         card.innerHTML = `
           <div class="card-top">
             <div class="card-meta-left">
               <span class="post-author">#${post.id} ${escapeHTML(post.nickname)}</span>
-              <span class="meta-tag">国家: ${post.country_code}</span>
+              <span class="meta-tag">地区: ${escapeHTML(countryDisplay)}</span>
               <span class="meta-tag">类型: ${post.content_type}</span>
               <span class="meta-tag">情绪: ${post.emotion}</span>
               <span class="meta-tag" style="${post.status === 'hidden' ? 'color: var(--accent-danger); font-weight: 600;' : ''}">状态: ${post.status}</span>
@@ -849,12 +1029,14 @@
                 </svg>
                 赞: ${post.likes_count || 0}
               </span>
+              <span class="meta-tag">评: ${post.comments_count || 0}</span>
             </div>
           </div>
 
           <div class="card-body">
             ${post.content ? `<div>${escapeHTML(post.content)}</div>` : ""}
             ${mediaDisplay}
+            ${reportDetailsHTML}
             <div class="card-info-footer">
               <span>用户ID: ${escapeHTML(post.user_id)}</span>
               <span>发布时间: ${post.created_at}</span>
