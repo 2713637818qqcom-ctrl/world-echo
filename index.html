@@ -3728,7 +3728,25 @@
 
     async function startRecording() {
       try {
-        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        // 保留纯粹原声（关闭通话级回声消除/降噪/自动增益，避免弹唱与乐器泛音被过滤发闷）
+        const rawAudioConstraints = {
+          echoCancellation: false,
+          noiseSuppression: false,
+          autoGainControl: false,
+          sampleRate: { ideal: 48000 },
+          sampleSize: { ideal: 16 },
+        };
+        let stream;
+        try {
+          stream = await navigator.mediaDevices.getUserMedia({ audio: rawAudioConstraints });
+        } catch (constraintErr) {
+          if (constraintErr && (constraintErr.name === "OverconstrainedError" || constraintErr.name === "TypeError")) {
+            stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          } else {
+            throw constraintErr;
+          }
+        }
+
         let options = {};
         let recExt = "webm";
         if (MediaRecorder.isTypeSupported("audio/webm;codecs=opus")) {
@@ -3740,13 +3758,25 @@
         } else if (MediaRecorder.isTypeSupported("audio/mp4")) {
           options = { mimeType: "audio/mp4" };
           recExt = "mp4";
+        } else if (MediaRecorder.isTypeSupported("audio/ogg;codecs=opus")) {
+          options = { mimeType: "audio/ogg;codecs=opus" };
+          recExt = "ogg";
         } else if (MediaRecorder.isTypeSupported("audio/ogg")) {
           options = { mimeType: "audio/ogg" };
           recExt = "ogg";
         }
         state.recordingExt = recExt;
 
-        const mediaRecorder = new MediaRecorder(stream, options);
+        let mediaRecorder;
+        try {
+          mediaRecorder = new MediaRecorder(stream, { ...options, audioBitsPerSecond: 128000 });
+        } catch (_) {
+          try {
+            mediaRecorder = new MediaRecorder(stream, options);
+          } catch (__) {
+            mediaRecorder = new MediaRecorder(stream);
+          }
+        }
         let audioChunks = [];
 
         // Setup Web Audio API AnalyserNode for real-time visualization
