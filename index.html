@@ -2895,6 +2895,35 @@
       return COUNTRY_COORDINATES[code] ? COUNTRY_COORDINATES[code].name : code;
     }
 
+    // 国家/地区官方标准时区（IANA Timezone，兼容夏令时与真实时钟）
+    const COUNTRY_TIMEZONES = {
+      CN: "Asia/Shanghai", TW: "Asia/Taipei", HK: "Asia/Hong_Kong", MO: "Asia/Macau",
+      US: "America/New_York", JP: "Asia/Tokyo", GB: "Europe/London", DE: "Europe/Berlin",
+      FR: "Europe/Paris", RU: "Europe/Moscow", IN: "Asia/Kolkata", AU: "Australia/Sydney",
+      CA: "America/Toronto", BR: "America/Sao_Paulo", KR: "Asia/Seoul", IT: "Europe/Rome",
+      ES: "Europe/Madrid", MX: "America/Mexico_City", ID: "Asia/Jakarta", NL: "Europe/Amsterdam",
+      SA: "Asia/Riyadh", TR: "Europe/Istanbul", CH: "Europe/Zurich", SE: "Europe/Stockholm",
+      PL: "Europe/Warsaw", BE: "Europe/Brussels", AR: "America/Argentina/Buenos_Aires",
+      NO: "Europe/Oslo", AT: "Europe/Vienna", ZA: "Africa/Johannesburg", TH: "Asia/Bangkok",
+      AE: "Asia/Dubai", SG: "Asia/Singapore", MY: "Asia/Kuala_Lumpur", VN: "Asia/Ho_Chi_Minh",
+      PH: "Asia/Manila", NZ: "Pacific/Auckland", EG: "Africa/Cairo", CL: "America/Santiago",
+      CO: "America/Bogota", PK: "Asia/Karachi", NG: "Africa/Lagos", GR: "Europe/Athens",
+      PT: "Europe/Lisbon", UA: "Europe/Kyiv", FI: "Europe/Helsinki", DK: "Europe/Copenhagen",
+      IE: "Europe/Dublin", IS: "Atlantic/Reykjavik", CZ: "Europe/Prague", HU: "Europe/Budapest",
+      RO: "Europe/Bucharest", BG: "Europe/Sofia", RS: "Europe/Belgrade", HR: "Europe/Zagreb",
+      SK: "Europe/Bratislava", SI: "Europe/Ljubljana", LT: "Europe/Vilnius", LV: "Europe/Riga",
+      EE: "Europe/Tallinn", BY: "Europe/Minsk", IL: "Asia/Jerusalem", JO: "Asia/Amman",
+      QA: "Asia/Qatar", KW: "Asia/Kuwait", OM: "Asia/Muscat", IR: "Asia/Tehran",
+      IQ: "Asia/Baghdad", KZ: "Asia/Almaty", UZ: "Asia/Tashkent", MN: "Asia/Ulaanbaatar",
+      BD: "Asia/Dhaka", LK: "Asia/Colombo", NP: "Asia/Kathmandu", MM: "Asia/Yangon",
+      KH: "Asia/Phnom_Penh", LA: "Asia/Vientiane", PE: "America/Lima", VE: "America/Caracas",
+      EC: "America/Guayaquil", UY: "America/Montevideo", PY: "America/Asuncion", BO: "America/La_Paz",
+      CR: "America/Costa_Rica", PA: "America/Panama", CU: "America/Havana", MA: "Africa/Casablanca",
+      DZ: "Africa/Algiers", TN: "Africa/Tunis", KE: "Africa/Nairobi", ET: "Africa/Addis_Ababa",
+      GH: "Africa/Accra", TZ: "Africa/Dar_es_Salaam"
+    };
+    const TIMEZONE_FORMATTERS = {};
+
     // ================= 全局状态管理器 =================
     const state = {
       currentLang: "zh",
@@ -3106,7 +3135,29 @@
       };
     }
 
-    function calculateCountrySolar(countryLat, countryLng, sunPos) {
+    function formatCountryLocalTime(cCode, countryLng, utcDate) {
+      const tz = COUNTRY_TIMEZONES[cCode];
+      if (tz && typeof Intl !== "undefined" && Intl.DateTimeFormat) {
+        try {
+          if (!TIMEZONE_FORMATTERS[tz]) {
+            TIMEZONE_FORMATTERS[tz] = new Intl.DateTimeFormat("en-GB", {
+              timeZone: tz,
+              hour: "2-digit",
+              minute: "2-digit",
+              hourCycle: "h23",
+            });
+          }
+          return TIMEZONE_FORMATTERS[tz].format(utcDate);
+        } catch (_) {}
+      }
+      const utcMin = utcDate.getUTCHours() * 60 + utcDate.getUTCMinutes();
+      const localMin = Math.round((utcMin + (countryLng / 15) * 60 + 1440) % 1440);
+      const hh = String(Math.floor(localMin / 60)).padStart(2, "0");
+      const mm = String(localMin % 60).padStart(2, "0");
+      return `${hh}:${mm}`;
+    }
+
+    function calculateCountrySolar(countryLat, countryLng, sunPos, cCode = "") {
       const toRad = Math.PI / 180;
       const phi1 = countryLat * toRad;
       const phi2 = sunPos.lat * toRad;
@@ -3115,11 +3166,7 @@
       const sinAlt = Math.sin(phi1) * Math.sin(phi2) + Math.cos(phi1) * Math.cos(phi2) * Math.cos(deltaLambda);
       const altDeg = Math.asin(Math.max(-1, Math.min(1, sinAlt))) * (180 / Math.PI);
 
-      const utcMin = sunPos.utcDate.getUTCHours() * 60 + sunPos.utcDate.getUTCMinutes();
-      const localMin = Math.round((utcMin + (countryLng / 15) * 60 + 1440) % 1440);
-      const hh = String(Math.floor(localMin / 60)).padStart(2, "0");
-      const mm = String(localMin % 60).padStart(2, "0");
-      const localTimeStr = `${hh}:${mm}`;
+      const localTimeStr = formatCountryLocalTime(cCode, countryLng, sunPos.utcDate);
 
       let status = "night";
       let isDay = false;
@@ -3149,7 +3196,7 @@
       Object.keys(COUNTRY_COORDINATES).forEach(cCode => {
         if (cCode === "UN") return;
         const coord = COUNTRY_COORDINATES[cCode];
-        const res = calculateCountrySolar(coord.lat, coord.lng, sun);
+        const res = calculateCountrySolar(coord.lat, coord.lng, sun, cCode);
         state.countryDayNightMap[cCode] = res;
         if (res.isDay) dayCount++; else nightCount++;
       });
@@ -3158,7 +3205,6 @@
       document.getElementById("night-country-count").textContent = nightCount;
       updateSolarInfoBar();
       updateSunDirectionShader();
-      requestAnimationFrame(animateGlowParticles);
     }
 
     function updateSolarInfoBar() {
